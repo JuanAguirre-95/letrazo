@@ -1,0 +1,1343 @@
+# Diccionario de palabras para los crucigramas
+# Formato: PALABRA | definición
+# - Una palabra por línea. Las líneas que empiezan con # se ignoran.
+# - Se pueden escribir con o sin tildes: en la grilla se usan mayúsculas sin tilde (la Ñ se respeta).
+# - Para agregar palabras nuevas, simplemente sumá líneas al final.
+
+# --- La casa ---
+mate | Infusión que se toma con bombilla y yerba
+bombilla | Caño de metal para tomar el mate
+yerba | Hojas secas y molidas con las que se ceba el mate
+pava | Recipiente con pico para calentar el agua del mate
+termo | Mantiene el agua caliente para el mate
+heladera | Electrodoméstico que mantiene fríos los alimentos
+cocina | Lugar de la casa donde se preparan las comidas
+horno | Parte de la cocina donde se hornean las tortas
+olla | Recipiente hondo para hacer guisos y sopas
+sarten | Recipiente con mango para freír
+cuchara | Cubierto para tomar la sopa
+tenedor | Cubierto con dientes para pinchar la comida
+cuchillo | Cubierto que sirve para cortar
+plato | Donde se sirve la comida
+taza | Recipiente con asa para el café con leche
+vaso | Recipiente para tomar agua
+mesa | Mueble donde se come
+silla | Asiento con respaldo para una persona
+cama | Mueble para dormir
+almohada | Donde apoyamos la cabeza para dormir
+sabana | Tela que cubre el colchón
+frazada | Manta abrigada para la cama en invierno
+ropero | Mueble donde se guarda la ropa
+espejo | Superficie donde nos vemos reflejados
+ventana | Abertura en la pared para que entre la luz
+puerta | Por donde se entra y se sale de la casa
+llave | Sirve para abrir y cerrar la cerradura
+escoba | Sirve para barrer el piso
+balde | Recipiente para llevar agua al limpiar
+trapo | Pedazo de tela para limpiar
+plancha | Aparato para quitar las arrugas de la ropa
+jabon | Sirve para lavarse las manos
+toalla | Tela para secarse después de bañarse
+canilla | Por donde sale el agua en la pileta
+lampara | Aparato que da luz
+reloj | Indica la hora
+sillon | Asiento grande y cómodo con brazos
+alfombra | Tela gruesa que cubre el piso
+cortina | Tela que tapa la ventana
+estufa | Aparato para calentar la casa en invierno
+ducha | Lluvia de agua para bañarse
+patio | Espacio abierto dentro de la casa
+techo | Parte de arriba que cubre la casa
+pared | Muro que separa las habitaciones
+balcon | Saliente de una ventana con baranda
+mantel | Tela que cubre la mesa
+canasta | Cesto con asa para llevar cosas
+vela | Cilindro de cera con mecha que da luz
+tijera | Sirve para cortar papel o tela
+aguja | Sirve para coser, tiene un ojo
+hilo | Se pasa por la aguja para coser
+boton | Sirve para abrochar la camisa
+dedal | Protege el dedo al coser
+ovillo | Bola de lana para tejer
+lana | Se usa para tejer pulóveres
+radio | Aparato para escuchar noticias y música
+diario | Publicación con las noticias del día
+revista | Publicación con fotos que sale cada semana o mes
+libro | Conjunto de hojas impresas y encuadernadas
+lapiz | Sirve para escribir y se puede borrar
+papel | Hoja donde se escribe
+carta | Mensaje escrito que se manda por correo
+sobre | Donde se mete la carta para enviarla
+foto | Imagen sacada con una cámara
+botella | Envase de vidrio para el vino o el agua
+anteojos | Ayudan a ver mejor
+telefono | Aparato para hablar a distancia
+
+# --- Comidas ---
+asado | Comida de carne a la parrilla del domingo
+empanada | Masa rellena de carne, típica del norte
+milanesa | Carne empanada y frita
+ñoquis | Pasta de papa que se come el 29
+fideos | Pasta larga que se come con salsa
+pizza | Masa redonda con salsa y muzzarella
+pan | Se compra en la panadería todos los días
+factura | Masa dulce de panadería para la merienda
+medialuna | Factura con forma de luna
+alfajor | Dos galletitas unidas con dulce de leche
+tortilla | Se hace con huevos y papas
+locro | Guiso de maíz típico del 25 de mayo
+guiso | Comida caliente con carne y verduras
+choripan | Chorizo dentro de un pan
+queso | Se hace con leche, puede ser rallado
+manteca | Se unta en el pan, se hace con crema
+leche | Bebida blanca que da la vaca
+huevo | Lo pone la gallina
+arroz | Grano blanco que se hierve
+polenta | Comida amarilla hecha con harina de maíz
+sopa | Comida caliente que se toma con cuchara
+ensalada | Plato frío de verduras
+tomate | Fruto rojo para la ensalada
+lechuga | Hoja verde para la ensalada
+papa | Tubérculo para hacer puré
+batata | Tubérculo dulce, con ella se hace dulce
+zapallo | Verdura grande y naranja por dentro
+choclo | Mazorca de maíz
+cebolla | Hace llorar cuando se corta
+ajo | Se usa para dar sabor, tiene dientes
+zanahoria | Verdura naranja y alargada
+manzana | Fruta roja o verde
+naranja | Fruta cítrica para hacer jugo
+banana | Fruta amarilla y alargada
+durazno | Fruta de piel aterciopelada
+frutilla | Fruta roja y chiquita, va con crema
+uva | Con ella se hace el vino
+pera | Fruta verde con forma de gota
+limon | Fruta amarilla y ácida
+sandia | Fruta grande, verde por fuera y roja por dentro
+melon | Fruta dulce de verano, de pulpa naranja
+ciruela | Fruta morada, se come seca también
+miel | La fabrican las abejas
+azucar | Endulza el café
+sal | Da sabor a la comida, viene del mar
+harina | Polvo blanco para hacer pan
+aceite | Líquido para freír
+vinagre | Se pone en la ensalada, es ácido
+galletita | Se come con el té
+torta | Se come en los cumpleaños
+flan | Postre con caramelo
+helado | Postre frío de verano
+cafe | Bebida negra y amarga
+vino | Bebida hecha con uvas
+soda | Agua con gas en sifón
+puchero | Hervido de carne con verduras
+ravioles | Pasta rellena cuadrada
+budin | Torta alargada para el té
+mermelada | Dulce de fruta para untar
+caramelo | Golosina dura y dulce
+chocolate | Golosina marrón hecha con cacao
+
+# --- Animales ---
+perro | Animal fiel que ladra
+gato | Animal que maúlla y caza ratones
+caballo | Animal que monta el gaucho
+vaca | Animal que da leche
+oveja | Animal que da lana
+gallina | Ave que pone huevos
+gallo | Canta a la mañana temprano
+pato | Ave que nada en la laguna
+loro | Ave verde que habla
+hornero | Pájaro que hace su nido de barro
+puma | Felino salvaje de las montañas
+zorro | Animal astuto de cola larga
+conejo | Animal de orejas largas que come zanahorias
+raton | Animal chiquito que come queso
+paloma | Ave de la plaza
+tortuga | Animal lento que lleva su casa encima
+sapo | Animal que croa en la noche
+abeja | Insecto que hace la miel
+hormiga | Insecto trabajador que vive en el hormiguero
+mosca | Insecto molesto del verano
+mariposa | Insecto de alas de colores
+araña | Teje su tela
+vibora | Reptil que se arrastra
+leon | Rey de la selva
+tigre | Felino con rayas
+elefante | Animal grande con trompa
+jirafa | Animal de cuello muy largo
+mono | Animal que trepa a los árboles
+oso | Animal grande que come miel
+lobo | Animal del cuento de Caperucita
+ballena | El animal más grande del mar
+pinguino | Ave del sur que no vuela
+carpincho | Roedor grande que vive cerca del agua
+ñandu | Ave grande que corre y no vuela
+llama | Animal del norte, pariente del camello
+chancho | Animal rosado que vive en el chiquero
+burro | Animal de orejas largas que rebuzna
+toro | Animal fuerte con cuernos
+cabra | Animal que da leche para el queso de campo
+buho | Ave que vuela de noche
+aguila | Ave grande que vuela muy alto
+condor | Gran ave de la Cordillera
+pez | Vive en el agua y tiene escamas
+caracol | Animal lento con caparazón en espiral
+grillo | Insecto que canta de noche
+canario | Pájaro amarillo que canta
+
+# --- Naturaleza ---
+sol | Estrella que nos da luz de día
+luna | Ilumina la noche
+estrella | Brilla en el cielo de noche
+nube | Blanca o gris, flota en el cielo
+lluvia | Agua que cae del cielo
+viento | Aire que sopla fuerte
+nieve | Cae del cielo en invierno y es blanca
+rio | Corriente de agua como el Paraná
+mar | Agua salada donde se va de vacaciones
+lago | Gran cantidad de agua rodeada de tierra
+montaña | Elevación muy alta del terreno
+arbol | Planta grande con tronco
+flor | Parte linda y perfumada de la planta
+rosa | Flor con espinas
+hoja | Parte verde de la planta
+pasto | Hierba verde del jardín
+tierra | Nuestro planeta
+piedra | Trozo de roca
+arena | Hay mucha en la playa
+playa | Lugar a orillas del mar
+campo | Lugar fuera de la ciudad con vacas
+isla | Tierra rodeada de agua
+cielo | Es celeste cuando no hay nubes
+ombu | Árbol grande de la pampa
+ceibo | Árbol con la flor nacional argentina
+trigo | Cereal con el que se hace la harina
+otoño | Estación en que caen las hojas
+verano | Estación del calor
+invierno | Estación del frío
+jardin | Lugar de la casa con plantas y flores
+huerta | Lugar donde se plantan verduras
+semilla | De ella nace una planta
+rayo | Luz fuerte que aparece en la tormenta
+trueno | Ruido fuerte de la tormenta
+arcoiris | Aparece en el cielo después de la lluvia
+laguna | Lago pequeño
+pampa | Llanura argentina
+selva | Bosque muy tupido y húmedo
+volcan | Montaña que echa lava
+
+# --- El cuerpo ---
+mano | Tiene cinco dedos
+pie | Con él caminamos
+ojo | Con él vemos
+boca | Con ella comemos y hablamos
+nariz | Con ella olemos
+oreja | Con ella oímos
+cabeza | Parte de arriba del cuerpo
+pelo | Crece en la cabeza
+diente | Sirve para masticar
+brazo | Va del hombro a la mano
+pierna | Va de la cadera al pie
+rodilla | Articulación en el medio de la pierna
+dedo | Hay cinco en cada mano
+uña | Crece en la punta del dedo
+codo | Articulación en el medio del brazo
+hombro | Une el brazo con el cuerpo
+cuello | Une la cabeza con el cuerpo
+espalda | Parte de atrás del cuerpo
+corazon | Late en el pecho
+labio | Hay dos en la boca
+ceja | Pelos arriba del ojo
+frente | Parte de la cara arriba de los ojos
+
+# --- La familia y la gente ---
+abuela | La mamá de mamá o de papá
+abuelo | El papá de papá o de mamá
+madre | Mamá
+padre | Papá
+hijo | Varón que tuvo una madre
+nieto | Hijo del hijo
+tia | Hermana de mamá o papá
+primo | Hijo del tío
+vecino | Vive al lado de casa
+amigo | Persona querida que nos acompaña
+bebe | Niño recién nacido
+novio | Persona con la que uno sale antes de casarse
+hermano | Hijo de los mismos padres
+familia | Conjunto de padres, hijos y abuelos
+maestra | Enseña en la escuela
+medico | Cura a los enfermos
+gaucho | Hombre de campo con poncho y facón
+cartero | Reparte las cartas
+panadero | Hace el pan
+bombero | Apaga los incendios
+
+# --- La ciudad ---
+colectivo | Transporte público con número
+subte | Tren que va por debajo de la tierra
+tren | Va por las vías
+auto | Vehículo de cuatro ruedas
+taxi | Auto negro y amarillo que se paga por viaje
+bicicleta | Vehículo de dos ruedas con pedales
+barco | Navega por el mar
+avion | Vuela por el cielo
+calle | Por ella pasan los autos
+plaza | Lugar con árboles y bancos para pasear
+banco | Asiento largo de la plaza
+iglesia | Lugar donde se va a misa
+escuela | Lugar donde van los chicos a aprender
+hospital | Lugar donde atienden a los enfermos
+kiosco | Negocio donde se compran golosinas
+almacen | Negocio del barrio donde se compra de todo
+farmacia | Donde se compran los remedios
+correo | Lugar desde donde se envían cartas
+esquina | Donde se cruzan dos calles
+vereda | Por donde camina la gente
+semaforo | Tiene luz roja, amarilla y verde
+puente | Sirve para cruzar el río
+cine | Lugar donde se ven películas
+teatro | Lugar donde actúan los actores
+parque | Lugar grande y verde para pasear
+feria | Mercado al aire libre
+barrio | Parte de una ciudad donde vivimos
+museo | Lugar donde se exhiben obras de arte
+
+# --- Ropa y objetos ---
+sombrero | Se usa en la cabeza para el sol
+zapato | Se usa en el pie
+zapatilla | Calzado cómodo para caminar
+media | Se pone en el pie antes del zapato
+camisa | Prenda con botones y cuello
+pollera | Prenda de mujer que va de la cintura para abajo
+vestido | Prenda de mujer de una sola pieza
+saco | Prenda que se usa arriba de la camisa
+campera | Abrigo corto con cierre
+bufanda | Abriga el cuello en invierno
+guante | Abriga la mano
+paraguas | Protege de la lluvia
+cartera | Bolso de mujer
+anillo | Se pone en el dedo
+collar | Adorno que se lleva en el cuello
+pañuelo | Tela chiquita para la nariz
+poncho | Abrigo del gaucho con un agujero para la cabeza
+boina | Gorra redonda y chata
+pulover | Abrigo de lana tejido
+pijama | Ropa para dormir
+delantal | Se usa para no mancharse al cocinar
+guitarra | Instrumento de seis cuerdas
+bombo | Instrumento que se toca con palillos en el folclore
+piano | Instrumento con teclas blancas y negras
+pelota | Con ella se juega al fútbol
+muñeca | Juguete con forma de nena
+globo | Se infla en los cumpleaños
+regalo | Se da en los cumpleaños
+moneda | Dinero de metal
+billete | Dinero de papel
+cuadro | Pintura que se cuelga en la pared
+almanaque | Muestra los días del año
+valija | Se usa para llevar ropa de viaje
+peine | Sirve para arreglarse el pelo
+
+# --- Varios ---
+fiesta | Reunión para festejar
+domingo | Día del asado en familia
+lunes | Primer día de la semana
+sabado | Día antes del domingo
+mañana | Parte del día cuando sale el sol
+noche | Cuando está oscuro y salen las estrellas
+tarde | Parte del día después del almuerzo
+misa | Ceremonia de la iglesia
+baile | Moverse al ritmo de la música
+tango | Baile típico de Buenos Aires
+cuento | Historia corta para los chicos
+poema | Escrito en verso
+cancion | Música con letra
+novela | Historia larga en un libro o en la tele
+abrazo | Se da con los brazos a quien se quiere
+beso | Se da con los labios
+sonrisa | Gesto de alegría en la cara
+alegria | Lo contrario de tristeza
+paz | Lo contrario de guerra
+amor | Sentimiento de cariño muy grande
+salud | Se desea al brindar
+navidad | Fiesta del 25 de diciembre
+bandera | La argentina es celeste y blanca
+patria | Tierra donde nacimos
+siesta | Descanso después del almuerzo
+receta | Indica cómo preparar una comida
+tejer | Hacer prendas con lana y agujas
+cantar | Hacer música con la voz
+leer | Mirar un libro y entender lo que dice
+rezar | Hablar con Dios
+reir | Lo que hacemos con un buen chiste
+dormir | Lo que hacemos en la cama de noche
+verdad | Lo contrario de mentira
+nombre | Cómo nos llamamos
+numero | Uno, dos, tres...
+semana | Tiene siete días
+mes | Hay doce en un año
+año | Tiene doce meses
+hora | Tiene sesenta minutos
+kilo | Mil gramos
+examen | Prueba que se da en la escuela
+yuyo | Planta que crece sola en el jardín
+ayer | El día antes de hoy
+hoy | El día de este momento
+
+# --- Palabras extra (ayudan al rosco con letras difíciles) ---
+quince | Número que sigue al catorce
+quinta | Casa con parque en las afueras de la ciudad
+yema | Parte amarilla del huevo
+yeso | Material blanco con el que se enyesa un brazo quebrado
+yogur | Leche fermentada que se come con cuchara
+xilofon | Instrumento de láminas que se toca con palillos
+uno | El primer número
+uniforme | Ropa igual para todos, como el guardapolvo
+iman | Se pega en la puerta de la heladera
+idioma | Lengua que se habla en un país
+jamon | Fiambre que se pone en el sándwich con queso
+jugo | Bebida hecha con fruta exprimida
+jueves | Día que viene después del miércoles
+oro | Metal amarillo muy valioso
+ola | Agua del mar que llega a la playa
+ensaimada | Masa dulce de panadería en espiral
+escalera | Sirve para subir de un piso a otro
+
+# ====================================================================
+# --- Ampliación del diccionario ---
+# ====================================================================
+
+# --- Comidas y bebidas ---
+almuerzo | Comida del mediodía
+cena | Comida de la noche
+desayuno | Primera comida del día
+merienda | Comida de la tarde, con té o mate
+postre | Lo dulce que se come al final de la comida
+fiambre | Jamón, salame o mortadela
+salame | Fiambre de carne picada en forma de cilindro
+mortadela | Fiambre rosado con pedacitos de grasa
+chorizo | Embutido que se hace a la parrilla
+morcilla | Embutido negro hecho con sangre
+matambre | Corte de carne que se come relleno y frío
+bife | Pedazo de carne para hacer a la plancha
+costilla | Hueso del pecho; también un corte del asado
+parrilla | Rejilla de hierro donde se hace el asado
+carbon | Se prende para hacer el asado
+brasa | Carbón encendido y al rojo
+pimienta | Condimento picante en granitos negros
+oregano | Hierba seca que se pone en la pizza
+perejil | Hierba verde que se pica para dar sabor
+albahaca | Hierba aromática para la salsa de tomate
+laurel | Hoja seca que se pone en el guiso
+mayonesa | Salsa blanca hecha con huevo y aceite
+mostaza | Salsa amarilla y picante para el pancho
+salsa | Se le pone a los fideos
+tuco | Salsa de tomate de los fideos del domingo
+estofado | Carne cocinada lento con salsa
+tarta | Masa rellena horneada, de verdura o de jamón y queso
+pascualina | Tarta de acelga con huevo duro
+canelones | Pasta enrollada y rellena, gratinada con salsa
+lasaña | Capas de pasta con salsa y queso
+tallarines | Fideos largos y planos
+sorrentinos | Pasta rellena redonda y grande
+pure | Papas pisadas con leche y manteca
+panqueque | Masa fina que se rellena con dulce de leche
+buñuelo | Masa frita con azúcar por encima
+churro | Masa frita alargada, a veces rellena
+turron | Dulce duro de maní o almendras
+vainilla | Esencia que se le pone a la torta
+canela | Especia en rama o en polvo para el arroz con leche
+galleta | Pan seco y duro que dura mucho
+tostada | Pan dorado en la tostadora
+sanguche | Pan con jamón y queso
+pancho | Salchicha dentro de un pan
+picada | Quesos y fiambres para picar antes de comer
+aceituna | Fruto verde o negro del olivo
+palta | Fruto verde para untar o en ensalada
+pepino | Verdura verde y alargada para la ensalada
+morron | Verdura roja o verde, también llamada pimiento
+berenjena | Verdura de piel violeta
+acelga | Verdura de hojas verdes para la tarta
+espinaca | Verdura de hojas verdes que comía Popeye
+remolacha | Verdura de color morado oscuro
+rabanito | Raíz roja y picante para la ensalada
+apio | Verdura de tallo verde y crocante
+puerro | Parecido a la cebolla, va en la sopa
+repollo | Verdura de hojas apretadas en forma de bola
+coliflor | Verdura blanca que parece un árbol chiquito
+arveja | Semilla verde y redonda que viene en vaina
+lenteja | Legumbre chiquita para el guiso
+poroto | Legumbre que va en el locro
+garbanzo | Legumbre redonda y amarilla
+maiz | Cereal amarillo del choclo
+avena | Cereal en copos para el desayuno
+mandarina | Fruta cítrica fácil de pelar
+pomelo | Fruta cítrica grande y algo amarga
+anana | Fruta tropical con corona de hojas
+mango | Fruta tropical de pulpa amarilla
+cereza | Fruta roja y chiquita con carozo
+higo | Fruta dulce de la higuera
+membrillo | Fruta con la que se hace un dulce para el queso
+frambuesa | Fruta roja del bosque
+coco | Fruto de la palmera, con agua adentro
+nuez | Fruto seco con cáscara dura
+almendra | Fruto seco alargado
+mani | Fruto seco que viene en vaina
+castaña | Fruto seco que se come asado en invierno
+jalea | Dulce transparente de fruta
+crema | Se bate para acompañar las frutillas
+ricota | Queso blanco y suave para los ravioles
+gelatina | Postre que tiembla, de colores
+chupetin | Caramelo con palito
+chicle | Golosina que se masca y no se traga
+bombon | Chocolate chiquito relleno
+golosina | Dulce que se compra en el kiosco
+cacao | Con él se hace el chocolate
+cortado | Café con un poco de leche
+lagrima | Leche caliente con unas gotas de café
+submarino | Leche caliente con una barra de chocolate adentro
+agua | Líquido que tomamos cuando tenemos sed
+hielo | Agua congelada
+limonada | Bebida de limón con agua y azúcar
+gaseosa | Bebida dulce con burbujas
+cerveza | Bebida rubia con espuma
+sidra | Se brinda con ella en Navidad
+licor | Bebida dulce y fuerte que se sirve en copita
+bizcocho | Galletita de grasa para acompañar el mate
+pastelito | Masa frita en forma de estrella, del 25 de mayo
+humita | Comida norteña de choclo envuelta en chala
+tamal | Comida norteña de maíz envuelta en hojas
+chipa | Pancito de queso y almidón de mandioca
+provoleta | Queso que se hace a la parrilla
+fideo | Pasta para la sopa
+miga | Parte blanda del pan
+corteza | Parte dura de afuera del pan
+grasa | Parte blanca de la carne
+caldo | Líquido de la sopa
+zapallito | Verdura redonda y verde para rellenar
+
+# --- La casa y los objetos ---
+casa | Lugar donde vivimos
+comedor | Habitación donde se come
+living | Lugar de la casa con sillones para recibir visitas
+dormitorio | Habitación donde está la cama
+baño | Habitación con ducha e inodoro
+garaje | Lugar donde se guarda el auto
+terraza | Parte de arriba de la casa, al aire libre
+sotano | Habitación debajo del piso
+ascensor | Sube y baja gente entre los pisos de un edificio
+timbre | Se toca para que nos abran la puerta
+cerradura | Donde se mete la llave
+picaporte | Se gira para abrir la puerta
+persiana | Se baja para que no entre la luz
+cajon | Parte de un mueble que se abre tirando
+estante | Tabla de un mueble donde se apoyan cosas
+banqueta | Asiento sin respaldo
+cuna | Cama de un bebé
+colchon | Va arriba de la cama y es blando
+almohadon | Almohada chica para el sillón
+acolchado | Cobertor grueso y relleno para la cama
+manta | Tela abrigada para taparse
+perchero | Mueble donde se cuelgan abrigos y sombreros
+percha | Sirve para colgar la ropa en el ropero
+plumero | Sirve para sacar el polvo
+lavarropas | Electrodoméstico que lava la ropa
+aspiradora | Aparato que chupa el polvo de la alfombra
+ventilador | Aparato con aspas que da aire fresco
+licuadora | Aparato para hacer licuados
+batidora | Aparato para batir la masa de la torta
+tostadora | Aparato para dorar el pan
+cafetera | Aparato para hacer café
+tetera | Recipiente con pico para servir el té
+azucarera | Recipiente donde se guarda el azúcar
+salero | Recipiente con agujeritos para la sal
+jarra | Recipiente con asa para servir agua
+copa | Vaso con pie para el vino
+bandeja | Sirve para llevar tazas y platos
+fuente | Plato grande para servir
+cacerola | Olla con dos asas
+colador | Sirve para escurrir los fideos
+rallador | Sirve para rallar el queso
+cucharon | Cuchara grande para servir la sopa
+embudo | Sirve para pasar líquido a una botella
+frasco | Recipiente de vidrio con tapa
+lata | Envase de metal para conservas
+caja | Sirve para guardar cosas; tiene tapa
+bolsa | Sirve para llevar las compras
+cesto | Canasta para la ropa sucia o los papeles
+maceta | Recipiente con tierra para una planta
+regadera | Sirve para regar las plantas
+manguera | Tubo largo para regar el jardín
+rastrillo | Sirve para juntar las hojas secas
+pala | Sirve para cavar la tierra
+carretilla | Carrito de una rueda para llevar tierra
+martillo | Sirve para clavar clavos
+clavo | Se clava con el martillo
+tornillo | Se ajusta con destornillador
+pinza | Herramienta para agarrar o apretar
+serrucho | Sirve para cortar madera
+cinta | Tira de tela para el pelo o los regalos
+cierre | Se sube y se baja en la campera
+broche | Sirve para colgar la ropa al sol
+alfiler | Aguja chiquita con cabeza para sostener telas
+bordado | Dibujo hecho con hilo sobre una tela
+costura | Lo que se hace con hilo y aguja
+enchufe | Donde se conectan los aparatos eléctricos
+cable | Lleva la electricidad
+pila | Da energía al control remoto
+linterna | Luz que se lleva en la mano
+fosforo | Palito que se raspa para hacer fuego
+florero | Recipiente con agua para las flores
+adorno | Objeto que decora
+retrato | Foto o pintura de una persona
+marco | Rodea un cuadro o una foto
+televisor | Aparato para ver programas y noticias
+celular | Teléfono que se lleva en el bolsillo
+buzon | Donde se dejan las cartas
+llavero | Donde se juntan las llaves
+monedero | Bolsita para las monedas
+billetera | Donde se guardan los billetes
+baston | Ayuda a caminar
+lupa | Vidrio que agranda las letras
+remedio | Lo receta el médico para curarse
+pastilla | Remedio chiquito que se traga con agua
+jarabe | Remedio líquido para la tos
+venda | Tela para envolver una herida
+curita | Se pega sobre un raspón
+algodon | Copo blanco y suave de la farmacia
+cepillo | Sirve para peinarse o lavarse los dientes
+perfume | Da buen olor
+colonia | Perfume suave para después del baño
+talco | Polvo blanco para los pies
+esponja | Sirve para lavar los platos
+bañera | Donde uno se baña sumergido
+inodoro | Artefacto del baño
+pileta | Donde se lavan los platos; también para nadar en verano
+mesada | Superficie de la cocina para cortar y preparar
+alacena | Mueble de la cocina para guardar comida
+
+# --- Ropa y accesorios ---
+remera | Prenda de manga corta para el verano
+pantalon | Prenda con dos piernas
+chaleco | Prenda sin mangas
+tapado | Abrigo largo de mujer
+chal | Tela que se pone sobre los hombros
+gorro | Abriga la cabeza en invierno
+gorra | Se usa para el sol y tiene visera
+cinturon | Sostiene el pantalón
+corbata | Se anuda en el cuello de la camisa
+moño | Lazo de cinta
+alpargata | Calzado de tela y suela de yute
+ojota | Calzado de verano con tira entre los dedos
+pantufla | Calzado para andar en casa
+bota | Calzado alto para la lluvia
+sandalia | Calzado abierto de verano
+cordon | Se ata en el zapato
+bolsillo | Lugar de la prenda para guardar cosas
+manga | Parte de la prenda que cubre el brazo
+bolso | Bolsa con manijas para llevar cosas
+mochila | Bolso que se lleva en la espalda
+joya | Anillo, collar o pulsera valiosa
+aro | Adorno que se pone en la oreja
+pulsera | Adorno para la muñeca
+rulero | Sirve para hacerse rulos
+abanico | Se agita para darse aire
+camison | Prenda larga para dormir
+batón | Vestido suelto para estar en casa
+malla | Ropa para ir a la playa o a la pileta
+
+# --- Animales ---
+cebra | Animal con rayas blancas y negras
+camello | Animal del desierto con jorobas
+canguro | Lleva a su cría en una bolsa
+panda | Oso blanco y negro que come bambú
+foca | Animal marino que aplaude
+delfin | Animal marino muy inteligente que salta
+tiburon | Pez grande con muchos dientes
+pulpo | Animal marino de ocho brazos
+cangrejo | Camina de costado y tiene tenazas
+almeja | Molusco con dos conchas
+camaron | Animal marino chiquito y rosado
+medusa | Animal marino transparente que pica
+gaviota | Ave blanca del mar
+golondrina | Ave que anuncia la primavera
+gorrion | Pajarito marrón de la plaza
+picaflor | Pajarito chiquito que toma el néctar de las flores
+benteveo | Pájaro de pecho amarillo que dice su nombre al cantar
+calandria | Pájaro que imita el canto de otros
+zorzal | Pájaro cantor de pecho manchado
+tero | Ave de campo que grita fuerte
+cotorra | Loro verde que vive en bandadas
+cardenal | Pájaro con un copete rojo
+jilguero | Pajarito amarillo cantor
+cuervo | Pájaro grande y negro
+lechuza | Ave de la noche de cara blanca
+halcon | Ave de presa muy veloz
+pavo | Ave grande que abre la cola en abanico
+ganso | Ave blanca de cuello largo que grazna
+cisne | Ave blanca y elegante que nada en el lago
+flamenco | Ave rosada que se para en una pata
+garza | Ave blanca de patas largas de la laguna
+cigueña | Ave que, dicen, trae a los bebés
+avestruz | Ave muy grande que no vuela
+pollo | Cría de la gallina
+cordero | Cría de la oveja
+ternero | Cría de la vaca
+potro | Caballo joven
+yegua | Hembra del caballo
+mula | Hija de burro y yegua
+cerdo | Otro nombre del chancho
+liebre | Parecida al conejo pero más grande y rápida
+ardilla | Animal de cola peluda que junta nueces
+comadreja | Animal chico de campo que lleva las crías en una bolsa
+zorrino | Animal blanco y negro con olor muy feo
+peludo | Armadillo de la pampa
+vizcacha | Roedor que vive en cuevas en el campo
+guanaco | Pariente de la llama que vive en la Patagonia
+yacare | Cocodrilo del Litoral
+iguana | Reptil verde con cresta
+lagartija | Reptil chiquito que toma sol en las paredes
+culebra | Serpiente sin veneno
+gusano | Animal blando que vive en la tierra
+lombriz | Gusano que ayuda a la huerta
+babosa | Caracol sin caparazón
+mosquito | Insecto que pica en verano
+cucaracha | Insecto marrón de la cocina
+avispa | Insecto amarillo y negro que pica
+libelula | Insecto de cuatro alas transparentes, vuela en la laguna
+pulga | Insecto que salta y pica a los perros
+piojo | Bichito que vive en el pelo
+alacran | Bicho con una cola que pica
+cachorro | Cría del perro
+mojarra | Pez chiquito de la laguna
+pejerrey | Pez plateado que se pesca en la laguna
+sardina | Pez chico que viene en lata
+atun | Pez grande que viene en lata
+merluza | Pescado blanco de mar
+salmon | Pescado de carne rosada
+trucha | Pez de río del sur
+orca | Ballena blanca y negra
+nutria | Roedor que nada en los ríos
+gorila | El mono más grande
+yaguarete | Felino grande del norte, con manchas
+ciervo | Animal con grandes cuernos ramificados
+bufalo | Toro salvaje grande
+buey | Toro que tira del arado
+oruga | Gusanito que después es mariposa
+chivo | Macho de la cabra
+pollito | Cría amarilla de la gallina
+
+# --- Naturaleza y clima ---
+bosque | Lugar con muchos árboles
+desierto | Lugar seco con mucha arena
+cerro | Montaña chica
+colina | Elevación suave del terreno
+valle | Llanura entre montañas
+quebrada | Paso angosto entre montañas, como la de Humahuaca
+cascada | Agua que cae desde lo alto
+catarata | Gran caída de agua, como las del Iguazú
+arroyo | Río chico
+charco | Agua que queda en el piso después de la lluvia
+barro | Tierra mojada
+roca | Piedra grande
+cueva | Hueco en la montaña
+glaciar | Enorme masa de hielo, como el Perito Moreno
+granizo | Bolitas de hielo que caen del cielo
+niebla | Nube baja que no deja ver
+rocio | Gotitas de agua en el pasto a la mañana
+escarcha | Hielo fino sobre el pasto en invierno
+tormenta | Lluvia fuerte con truenos
+relampago | Luz de la tormenta
+huracan | Viento muy fuerte que gira
+brisa | Viento suave
+calor | Lo que sentimos en verano
+frio | Lo que sentimos en invierno
+clima | El tiempo que hace en un lugar
+amanecer | Cuando sale el sol
+atardecer | Cuando se pone el sol
+horizonte | Línea donde parece que se juntan el cielo y la tierra
+paisaje | Lo que se ve desde una ventana o un mirador
+planeta | La Tierra es uno
+barrilete | Juguete de papel que se remonta con el viento
+eclipse | Cuando la Luna tapa al Sol
+mundo | La Tierra y todo lo que hay en ella
+oceano | Mar muy grande, como el Atlántico
+marea | Subida y bajada del mar
+costa | Orilla del mar
+orilla | Borde del río o del mar
+puerto | Donde llegan los barcos
+muelle | Donde se amarran los barcos
+faro | Torre con luz para guiar a los barcos
+bahia | Entrada del mar en la costa
+palmera | Árbol de las playas tropicales
+pino | Árbol de hojas como agujas; se arma en Navidad
+sauce | Árbol de ramas caídas junto al río
+roble | Árbol de madera muy dura
+eucalipto | Árbol alto de hojas con olor fuerte
+alamo | Árbol alto y delgado
+jacaranda | Árbol de flores violetas de Buenos Aires
+algarrobo | Árbol del norte que da chauchas dulces
+quebracho | Árbol de madera durísima del Chaco
+cactus | Planta del desierto con espinas
+helecho | Planta de hojas finas que no da flores
+hiedra | Planta que trepa por las paredes
+musgo | Plantita verde que crece en las piedras húmedas
+hongo | Crece en lugares húmedos; algunos se comen
+raiz | Parte de la planta que está bajo tierra
+tronco | Parte del árbol que sostiene las ramas
+rama | Brazo del árbol
+espina | Punta de la rosa que pincha
+petalo | Hoja de color de la flor
+fruto | Lo que da la planta después de la flor
+cosecha | Juntar los frutos del campo
+margarita | Flor blanca con centro amarillo
+clavel | Flor de pétalos dentados y perfumados
+girasol | Flor amarilla que mira al sol
+jazmin | Flor blanca de perfume intenso
+tulipan | Flor con forma de copa
+violeta | Flor chiquita de color lila
+lirio | Flor alta y elegante
+orquidea | Flor exótica y delicada
+malvon | Flor roja de los patios
+hortensia | Flor en ramilletes celestes o rosas
+lavanda | Planta de flores violetas y perfumadas
+magnolia | Árbol de flores blancas grandes
+glicina | Enredadera de flores violetas en racimo
+ñandubay | Árbol del Litoral de madera muy dura
+llanura | Terreno plano y extenso
+nevada | Cuando cae mucha nieve
+
+# --- El cuerpo y la salud ---
+cara | Parte de adelante de la cabeza
+mejilla | Parte de la cara debajo de los ojos
+menton | Parte de abajo de la cara
+pestaña | Pelito del borde del párpado
+parpado | Piel que cierra el ojo
+lengua | Con ella sentimos los sabores
+garganta | Duele cuando estamos resfriados
+pecho | Parte de adelante del cuerpo
+panza | Parte del cuerpo donde está el ombligo
+ombligo | Está en el medio de la panza
+cintura | Parte más angosta del cuerpo
+cadera | Unión de la pierna con el cuerpo
+muslo | Parte de la pierna arriba de la rodilla
+tobillo | Une el pie con la pierna
+talon | Parte de atrás del pie
+puño | Mano cerrada
+palma | Parte de adentro de la mano
+hueso | Parte dura del cuerpo
+sangre | Líquido rojo que corre por las venas
+piel | Cubre todo el cuerpo
+musculo | Se pone fuerte con el ejercicio
+pulmon | Con él respiramos
+estomago | Donde va la comida
+cerebro | Con él pensamos
+oido | Sentido con el que escuchamos
+vista | Sentido con el que vemos
+olfato | Sentido con el que olemos
+tacto | Sentido con el que tocamos
+voz | Sonido que hacemos al hablar
+risa | Lo que provoca un buen chiste
+llanto | Lo que hacemos cuando estamos tristes
+suspiro | Respiración larga y profunda
+bostezo | Lo hacemos cuando tenemos sueño
+estornudo | Lo provoca la pimienta o el resfrío
+tos | La alivia el jarabe
+fiebre | Temperatura alta del cuerpo
+gripe | Enfermedad de invierno con fiebre
+resfrio | Nariz tapada y estornudos
+dolor | Lo calma un analgésico
+herida | Corte en la piel
+cicatriz | Marca que queda después de una herida
+vacuna | Se da en el brazo para no enfermarse
+enfermera | Ayuda al médico y cuida a los enfermos
+dentista | Médico de los dientes
+turno | Hora reservada con el médico
+
+# --- Familia y personas ---
+esposo | Hombre casado, en relación a su mujer
+esposa | Mujer casada, en relación a su marido
+marido | Esposo
+mujer | Persona adulta de sexo femenino
+hombre | Persona adulta de sexo masculino
+niño | Persona chiquita
+chico | Lo contrario de grande
+joven | Persona que tiene pocos años
+anciano | Persona de muchos años
+señora | Mujer adulta, se dice por respeto
+señor | Hombre adulto, se dice por respeto
+sobrino | Hijo del hermano
+cuñado | Hermano del esposo o de la esposa
+suegra | Mamá del esposo o de la esposa
+yerno | Esposo de la hija
+nuera | Esposa del hijo
+padrino | Acompaña al bebé en el bautismo
+madrina | Acompaña al bebé en el bautismo
+ahijado | Bebé que tiene padrino y madrina
+bisnieto | Hijo del nieto
+gemelo | Hermano que nació el mismo día y es igualito
+plomero | Arregla las cañerías
+albañil | Construye paredes con ladrillos
+pintor | Pinta paredes o cuadros
+cocinero | Prepara la comida en un restaurante
+mozo | Atiende las mesas en un bar
+verdulero | Vende frutas y verduras
+carnicero | Vende carne
+taxista | Maneja un taxi
+chofer | Maneja un auto o un colectivo
+piloto | Maneja un avión
+marinero | Trabaja en un barco
+pescador | Pesca con caña o con red
+chacarero | Trabaja la tierra en el campo
+peon | Trabajador de una estancia
+jardinero | Cuida las plantas del jardín
+costurera | Cose la ropa
+modista | Hace vestidos a medida
+peluquero | Corta el pelo
+sastre | Hace trajes a medida
+zapatero | Arregla los zapatos
+relojero | Arregla los relojes
+policia | Cuida la seguridad en la calle
+soldado | Sirve en el ejército
+abogado | Defiende a las personas ante el juez
+juez | Decide en un juicio
+escribano | Firma las escrituras de una casa
+profesor | Enseña en el colegio
+director | Dirige la escuela
+cura | Sacerdote que da la misa
+monja | Mujer religiosa que vive en un convento
+actor | Trabaja en el teatro o en el cine
+actriz | Mujer que trabaja en el teatro o en el cine
+cantante | Persona que canta
+musico | Toca un instrumento
+escritor | Escribe libros
+poeta | Escribe poemas
+payador | Cantor gaucho que improvisa versos con la guitarra
+bailarin | Persona que baila
+arquero | Ataja la pelota en el arco
+arbitro | Dirige el partido de fútbol
+vendedor | Atiende en un negocio
+invitado | Persona a la que se convida a una fiesta
+viajero | Persona que viaja
+
+# --- La ciudad y los lugares ---
+ciudad | Lugar con muchas calles y edificios
+pueblo | Ciudad chiquita
+capital | Ciudad principal de un país
+provincia | Córdoba o Mendoza lo son
+pais | Argentina lo es
+avenida | Calle ancha
+cuadra | Distancia entre dos esquinas
+edificio | Construcción de muchos pisos
+terminal | De ahí salen los micros de larga distancia
+estacion | Donde para el tren
+anden | Donde se espera el tren
+boleto | Se paga para viajar en colectivo
+pasaje | Billete para viajar
+aeropuerto | De ahí salen los aviones
+ruta | Camino que une ciudades
+camino | Por donde se va de un lugar a otro
+sendero | Camino angosto en el campo o el bosque
+rotonda | Cruce circular de calles
+peaje | Se paga para usar la autopista
+mercado | Lugar con puestos de comida
+tienda | Negocio donde se vende ropa
+negocio | Lugar donde se vende algo
+ferreteria | Negocio de clavos, tornillos y herramientas
+libreria | Negocio de libros y útiles
+panaderia | Negocio donde se compra el pan
+carniceria | Negocio donde se compra la carne
+verduleria | Negocio de frutas y verduras
+heladeria | Negocio de helados
+confiteria | Lugar para tomar el té con masas
+bar | Lugar para tomar un café
+club | Lugar para hacer deporte y reunirse con amigos
+cancha | Lugar donde se juega al fútbol
+estadio | Cancha grande con tribunas
+gimnasio | Lugar para hacer ejercicio
+biblioteca | Lugar con muchos libros para leer o pedir prestados
+circo | Espectáculo con payasos y trapecistas
+monumento | Estatua o construcción para recordar a alguien
+estatua | Figura de piedra o bronce
+colegio | Escuela secundaria
+clinica | Lugar donde atienden médicos
+sanatorio | Hospital privado
+cementerio | Lugar donde descansan los que murieron
+capilla | Iglesia chiquita
+catedral | Iglesia principal de una ciudad
+convento | Donde viven las monjas
+quincho | Lugar techado con parrilla para reunirse a comer
+oficina | Lugar donde se trabaja con escritorios
+fabrica | Lugar donde se hacen productos
+granja | Lugar con animales de campo
+chacra | Campo chico donde se cultiva
+estancia | Campo grande con casa y animales
+rancho | Casa humilde de campo
+tranquera | Puerta de madera del campo
+molino | Gira con el viento y saca agua
+aljibe | Pozo donde se junta el agua de lluvia
+galpon | Construcción grande para guardar cosas en el campo
+corral | Lugar cercado para los animales
+potrero | Terreno con pasto; también donde se juega al fútbol
+
+# --- Transporte ---
+camion | Vehículo grande para llevar carga
+camioneta | Auto grande con caja atrás
+moto | Vehículo de dos ruedas con motor
+remis | Auto con chofer que se pide por teléfono
+ambulancia | Lleva a los enfermos al hospital
+tractor | Vehículo para trabajar el campo
+carreta | Carro de madera tirado por bueyes
+carro | Vehículo de dos ruedas tirado por un caballo
+velero | Barco que anda con el viento
+bote | Barco chico de remos
+canoa | Bote angosto que se rema
+lancha | Bote con motor
+balsa | Plataforma flotante para cruzar el río
+cohete | Nave que va al espacio
+tranvia | Vehículo sobre rieles que anda por la calle
+rueda | Es redonda y gira
+volante | Se gira para manejar el auto
+freno | Sirve para parar el auto
+motor | Hace andar el auto
+nafta | Combustible del auto
+micro | Colectivo de larga distancia
+viaje | Ir de un lugar a otro
+
+# --- Escuela, fiestas y ocio ---
+cuaderno | Hojas encuadernadas para escribir
+carpeta | Sirve para guardar hojas
+regla | Sirve para trazar líneas rectas
+goma | Sirve para borrar el lápiz
+pizarron | Superficie donde escribe la maestra
+tiza | Con ella se escribe en el pizarrón
+recreo | Descanso entre clases
+tarea | Trabajo para hacer en casa
+leccion | Lo que se aprende en clase
+nota | Calificación de un examen
+boletin | Libreta con las notas del alumno
+alumno | Persona que aprende en la escuela
+aula | Salón de clase
+vacaciones | Días de descanso, a veces en la playa
+feriado | Día en que no se trabaja
+casamiento | Fiesta de boda
+bautismo | Ceremonia religiosa con agua para un bebé
+ajedrez | Juego con reyes, reinas y caballos
+dado | Cubo con puntos para jugar
+naipe | Carta de la baraja
+truco | Juego de cartas con envido y flor
+chinchon | Juego de cartas en el que se juntan escaleras
+bingo | Juego de cartones y números cantados
+loteria | Juego de azar con números
+quiniela | Se juega en la agencia a un número
+rayuela | Juego de saltar en casilleros dibujados en el piso
+payana | Juego de tirar y agarrar piedritas
+mancha | Juego de corretear y tocar a otro
+trompo | Juguete que gira sobre una punta
+yoyo | Juguete que sube y baja por un hilo
+bolita | Esfera de vidrio para jugar en la vereda
+calesita | Juego de la plaza que da vueltas con música
+hamaca | Asiento colgado para balancearse
+tobogan | Juego de la plaza para deslizarse
+titere | Muñeco que se mueve con la mano
+payaso | Hace reír en el circo
+mago | Hace trucos con la galera
+pesca | Sacar peces del agua
+paseo | Caminata tranquila
+milonga | Lugar donde se baila tango
+chacarera | Danza folclórica con zapateo
+zamba | Danza folclórica con pañuelos
+folclore | Música tradicional del país
+malambo | Zapateo de los gauchos
+vals | Baile de las fiestas de quince
+bolero | Canción romántica lenta
+cumbia | Música alegre para bailar
+orquesta | Grupo grande de músicos
+bandoneon | Instrumento típico del tango
+violin | Instrumento de cuerdas que se toca con arco
+flauta | Instrumento que se sopla
+trompeta | Instrumento de metal que se sopla
+tambor | Instrumento que se golpea
+arpa | Instrumento grande de muchas cuerdas
+acordeon | Instrumento con fuelle y teclas
+charango | Guitarra chiquita del norte
+quena | Flauta de caña del norte
+disco | Se escucha en el tocadiscos
+pelicula | Se ve en el cine
+telenovela | Historia de amor que se ve en la tele
+noticiero | Programa con las noticias del día
+gol | Cuando la pelota entra en el arco
+arco | Donde se hace el gol
+hincha | Fanático de un equipo de fútbol
+camiseta | Remera de un equipo de fútbol
+partido | Encuentro de fútbol
+picado | Partido de fútbol entre amigos
+equipo | Grupo de jugadores
+juego | Actividad para divertirse
+juguete | Objeto para jugar
+fogon | Fuego para reunirse alrededor
+carnaval | Fiesta con disfraces y comparsas
+disfraz | Ropa para parecer otra persona
+brindis | Choque de copas en una fiesta
+cumpleaños | Se festeja una vez al año con torta y velas
+
+# --- El tiempo y el calendario ---
+enero | Primer mes del año
+febrero | Mes del carnaval
+marzo | Mes en que empiezan las clases
+abril | Cuarto mes del año
+mayo | Mes de la Revolución de 1810
+junio | Mes en que empieza el invierno
+julio | Mes de la Independencia
+agosto | Octavo mes del año
+setiembre | Mes en que llega la primavera
+octubre | Décimo mes del año
+noviembre | Mes anterior a diciembre
+diciembre | Mes de la Navidad
+martes | Día después del lunes
+miercoles | Día en el medio de la semana
+viernes | Último día hábil de la semana
+madrugada | Horas antes de que salga el sol
+siglo | Cien años
+minuto | Sesenta segundos
+segundo | Lo que va después del primero
+fecha | Día, mes y año
+mediodia | Las doce del día
+
+# --- Colores, formas y números ---
+rojo | Color de la sangre
+azul | Color del mar
+verde | Color del pasto
+amarillo | Color del sol
+blanco | Color de la nieve
+negro | Color de la noche
+gris | Color de las nubes de tormenta
+celeste | Color del cielo y de la bandera
+marron | Color del chocolate
+dorado | Del color del oro
+plateado | Del color de la plata
+circulo | Figura redonda
+cuadrado | Figura de cuatro lados iguales
+triangulo | Figura de tres lados
+dos | Uno más uno
+tres | Dos más uno
+cuatro | Las patas de una mesa
+cinco | Los dedos de una mano
+seis | Media docena
+siete | Los días de la semana
+ocho | Las patas de una araña
+nueve | Número antes del diez
+diez | Los dedos de las dos manos
+once | Los jugadores de un equipo de fútbol
+doce | Una docena
+veinte | Dos veces diez
+cien | Diez veces diez
+mil | Diez veces cien
+docena | Doce unidades
+mitad | Cada una de dos partes iguales
+doble | Dos veces lo mismo
+
+# --- Cómo son las cosas (adjetivos) ---
+alto | Lo contrario de bajo
+bajo | Lo contrario de alto
+gordo | Lo contrario de flaco
+flaco | Lo contrario de gordo
+grande | Lo contrario de chico
+nuevo | Lo contrario de viejo
+viejo | Lo contrario de nuevo
+lindo | Lo contrario de feo
+feo | Lo contrario de lindo
+rico | Lo contrario de pobre
+pobre | Lo contrario de rico
+dulce | Sabor del azúcar
+salado | Sabor del mar
+amargo | Sabor del café sin azúcar
+caliente | Lo contrario de frío
+tibio | Ni frío ni caliente
+rapido | Lo contrario de lento
+lento | Lo contrario de rápido
+fuerte | Lo contrario de débil
+debil | Lo contrario de fuerte
+limpio | Lo contrario de sucio
+sucio | Lo contrario de limpio
+lleno | Lo contrario de vacío
+vacio | Lo contrario de lleno; también un corte del asado
+abierto | Lo contrario de cerrado
+cerrado | Lo contrario de abierto
+mojado | Lo contrario de seco
+seco | Lo contrario de mojado
+claro | Lo contrario de oscuro
+oscuro | Lo contrario de claro
+feliz | Muy contento
+triste | Lo contrario de alegre
+enojado | De mal humor
+cansado | Con ganas de descansar
+valiente | Que no tiene miedo
+timido | Que tiene vergüenza
+amable | Que trata bien a los demás
+paciente | Que sabe esperar
+sabio | Que sabe mucho
+quieto | Que no se mueve
+temprano | Lo contrario de tarde
+lejos | Lo contrario de cerca
+cerca | Lo contrario de lejos
+mucho | Lo contrario de poco
+poco | Lo contrario de mucho
+nunca | Lo contrario de siempre
+siempre | Lo contrario de nunca
+arriba | Lo contrario de abajo
+abajo | Lo contrario de arriba
+derecha | Lo contrario de izquierda
+izquierda | Lo contrario de derecha
+util | Que sirve para algo
+
+# --- Acciones (verbos) ---
+cocinar | Preparar la comida
+barrer | Limpiar el piso con la escoba
+lavar | Limpiar con agua y jabón
+planchar | Quitar las arrugas de la ropa
+coser | Unir telas con aguja e hilo
+bordar | Hacer dibujos con hilo en una tela
+regar | Echar agua a las plantas
+plantar | Poner una planta en la tierra
+caminar | Ir a pie
+correr | Ir muy rápido a pie
+saltar | Despegar los pies del piso
+nadar | Moverse en el agua
+bailar | Moverse al ritmo de la música
+llorar | Echar lágrimas
+soñar | Lo que hacemos dormidos
+comer | Llevarse comida a la boca
+beber | Tomar un líquido
+mirar | Usar los ojos
+escuchar | Usar los oídos
+hablar | Decir palabras
+escribir | Poner palabras en un papel
+pintar | Dar color
+dibujar | Hacer figuras con el lápiz
+jugar | Divertirse con un juego
+ganar | Lo contrario de perder
+perder | Lo contrario de ganar
+abrir | Lo contrario de cerrar
+cerrar | Lo contrario de abrir
+subir | Lo contrario de bajar
+bajar | Lo contrario de subir
+entrar | Lo contrario de salir
+salir | Lo contrario de entrar
+llegar | Arribar a un lugar
+viajar | Ir de un lugar a otro
+esperar | Quedarse hasta que llegue alguien
+buscar | Tratar de encontrar
+encontrar | Hallar lo que se buscaba
+regalar | Dar un obsequio
+abrazar | Rodear con los brazos
+besar | Dar un beso
+saludar | Decir hola
+ayudar | Dar una mano
+aprender | Llegar a saber algo nuevo
+enseñar | Lo que hace la maestra
+recordar | Traer a la memoria
+olvidar | Lo contrario de recordar
+pensar | Usar la cabeza
+sumar | Dos más dos
+restar | Lo contrario de sumar
+contar | Decir los números en orden
+pagar | Dar dinero por algo
+comprar | Lo contrario de vender
+vender | Lo contrario de comprar
+llamar | Hablar por teléfono
+untar | Pasar manteca o dulce sobre el pan
+sentarse | Ponerse en una silla
+descansar | Reposar después de trabajar
+festejar | Celebrar algo lindo
+cebar | Echar agua al mate
+
+# --- Cosas del campo y del país ---
+facon | Cuchillo grande del gaucho
+rebenque | Látigo corto del gaucho
+lazo | Cuerda para atrapar animales
+rodeo | Reunión del ganado en el campo
+recado | Montura del gaucho
+estribo | Donde se apoya el pie al montar
+herradura | Hierro que se pone en la pata del caballo
+espuela | Rueda con puntas en la bota del jinete
+jinete | Persona que anda a caballo
+cebador | El que prepara el mate
+yerbera | Recipiente donde se guarda la yerba
+yapa | Lo que el almacenero da de regalo
+yunque | Bloque de hierro donde golpea el herrero
+yate | Barco de lujo
+ñato | De nariz chata
+ñanduti | Encaje en forma de tela de araña, típico del Litoral
+argentina | Nuestro país
+escarapela | Cinta celeste y blanca que se pone en el pecho
+himno | Canción de la patria
+cabildo | Edificio colonial de la Plaza de Mayo
+
+# --- Varios ---
+idea | Algo que se nos ocurre
+insecto | Bicho de seis patas
+iglu | Casa de hielo de los esquimales
+incienso | Se quema para dar perfume
+indice | Dedo que sirve para señalar
+jaula | Casita con barrotes para el canario
+jarron | Florero grande
+jabali | Chancho salvaje
+ojal | Agujero por donde pasa el botón
+olivo | Árbol que da aceitunas
+olor | Lo que se siente con la nariz
+oeste | Por donde se pone el sol
+ubre | De ella sale la leche de la vaca
+urna | Caja donde se ponen los votos
+zanja | Pozo largo al costado del camino
+zocalo | Borde de madera abajo de la pared
+zona | Parte de un lugar
+zueco | Zapato con suela de madera
+espacio | Donde están las estrellas y los planetas
+espuma | Burbujas del jabón o de la cerveza
+fuego | Lo que se prende para el asado
+humo | Sale de la chimenea
+chimenea | Por ella sale el humo de la estufa a leña
+leña | Troncos para el fuego
+ceniza | Lo que queda después del fuego
+dinero | Con él se compran cosas
+precio | Lo que cuesta algo
+sorpresa | Algo que no esperábamos
+secreto | Algo que no se cuenta
+mentira | Lo contrario de verdad
+pregunta | Se hace para saber algo
+respuesta | Lo que se dice a una pregunta
+palabra | Conjunto de letras con significado
+letra | La A es una
+historia | Lo que pasó antes
+recuerdo | Algo que guardamos en la memoria
+memoria | Con ella recordamos
+suerte | La pedimos al jugar a la lotería
+deseo | Se pide al soplar las velas
+visita | Persona que viene a casa
+vecina | Mujer que vive al lado de casa
+noticia | Algo nuevo que se cuenta
+mensaje | Lo que se manda a otra persona
+silencio | Cuando no hay ningún ruido
+ruido | Sonido molesto
+musica | Arte de los sonidos
+dibujo | Figura hecha con lápiz
+pintura | Cuadro pintado
+color | El rojo es uno
+forma | Redonda, cuadrada o triangular
+lado | El cuadrado tiene cuatro
+tamaño | Grande, mediano o chico
+peso | Se mide en kilos; también la moneda argentina
+metro | Cien centímetros
+litro | Medida de la leche
+gramo | La milésima parte de un kilo
+
+# --- Palabras con X (para el rosco) ---
+boxeo | Deporte de pelea con guantes
+texto | Lo que está escrito en una página
+exito | Lo contrario de fracaso
+oxigeno | Gas del aire que respiramos
+sexto | El que va después del quinto
+excursion | Paseo en grupo a otro lugar
+extranjero | Persona que viene de otro país
+saxofon | Instrumento de metal típico del jazz
+mixto | Sándwich de jamón y queso

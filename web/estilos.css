@@ -1,0 +1,325 @@
+/*
+ * Pensado para baja visión: fondo blanco, todo en negro, letra grande en negrita,
+ * bordes gruesos y foco muy visible. Ningún dato depende del color:
+ * lo elegido se marca invirtiendo (negro con letra blanca), con borde grueso y con texto.
+ */
+:root {
+  --negro: #000;
+  --blanco: #fff;
+  --gris: #d6d6d6;       /* solo de apoyo (palabra elegida); siempre va junto con un borde grueso */
+  --escala: 1;           /* lo cambian los botones "Más grande / Más chica" */
+  --borde: 4px;
+  --celda: 64px;         /* lo calcula app.js según el ancho disponible */
+  color-scheme: light;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  font-size: calc(22px * var(--escala));
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--blanco);
+  color: var(--negro);
+  font-family: Arial, Verdana, Helvetica, sans-serif;
+  font-weight: bold;
+  line-height: 1.4;
+}
+
+h1, h2, h3 { line-height: 1.2; margin: 0 0 .5em; }
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.5rem; }
+h3 { font-size: 1.2rem; }
+p { margin: 0 0 .8em; }
+
+[hidden] { display: none !important; }
+
+.oculto-visual {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- Foco */
+:focus { outline: none; }
+:focus-visible, .tablero input:focus {
+  outline: 6px solid var(--negro);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 4px var(--blanco);
+}
+
+.saltar {
+  position: absolute; left: 1rem; top: -10rem;
+  background: var(--negro); color: var(--blanco); padding: .6rem 1rem; z-index: 10;
+}
+.saltar:focus { top: 1rem; }
+
+/* ---------------------------------------------------------------- Estructura */
+.cabecera, .secciones, main, .pie {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-left: 16px;
+  padding-right: 16px;
+}
+
+.cabecera {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: .6rem 1.5rem; padding-top: 1rem; padding-bottom: .6rem;
+  border-bottom: var(--borde) solid var(--negro);
+}
+.cabecera h1 { margin: 0; }
+.tamano { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+
+.secciones {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem; padding-top: 1rem; padding-bottom: 1rem;
+}
+
+main { padding-bottom: 2rem; }
+main:focus { outline: none; }
+
+.pie { border-top: var(--borde) solid var(--negro); padding-top: 1rem; padding-bottom: 2rem; font-size: .9rem; }
+
+.explica { font-size: 1.05rem; }
+.explica-campo { font-size: .95rem; margin-top: .4rem; }
+
+/* ---------------------------------------------------------------- Botones */
+.boton {
+  font: inherit;
+  font-size: 1rem;
+  color: var(--negro);
+  background: var(--blanco);
+  border: var(--borde) solid var(--negro);
+  border-radius: 10px;
+  min-height: 3rem;
+  min-width: 3rem;
+  padding: .5rem 1rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  text-align: center;
+}
+/* solo con mouse: en una tablet el "pasar por encima" queda pegado después de tocar y parece elegido */
+@media (hover: hover) {
+  .boton:hover { background: var(--negro); color: var(--blanco); }
+  .boton.principal:hover { background: var(--blanco); color: var(--negro); }
+  .pista:hover { border-width: 5px; padding: calc(.5rem - 2px) calc(.7rem - 2px); }
+}
+.boton:active { transform: translateY(2px); }
+.boton:disabled { border-style: dashed; cursor: wait; background: var(--blanco); color: var(--negro); }
+.boton.chico { min-height: 2.6rem; font-size: .9rem; padding: .3rem .8rem; }
+.boton.grande { min-height: 4rem; font-size: 1.2rem; }
+.boton.principal { width: 100%; font-size: 1.3rem; min-height: 4.5rem; background: var(--negro); color: var(--blanco); }
+
+/* La sección en la que estás: invertida y con un texto que lo dice */
+.seccion[aria-current="page"] { background: var(--negro); color: var(--blanco); }
+.seccion[aria-current="page"]::after { content: " (estás acá)"; font-size: .85em; }
+
+.botones-fila { display: flex; flex-wrap: wrap; gap: .6rem; }
+
+/* ---------------------------------------------------------------- Elegir juego */
+.opciones-juego {
+  display: grid; gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+.tarjeta { display: flex; flex-direction: column; align-items: flex-start; text-align: left; padding: 1rem 1.2rem; min-height: 8rem; }
+.tarjeta-titulo { font-size: 1.4rem; margin-bottom: .3rem; }
+.tarjeta-texto { font-size: 1rem; }
+
+/* ---------------------------------------------------------------- Partida */
+.barra-partida { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 1rem; margin-bottom: 1rem; }
+.barra-partida h2 { margin: 0; }
+
+.ayuda {
+  border: var(--borde) solid var(--negro); border-radius: 10px;
+  padding: .8rem 1rem; margin-bottom: 1rem; font-size: .95rem;
+}
+.ayuda h3 { font-size: 1.05rem; margin-bottom: .3rem; }
+.ayuda p:last-child { margin-bottom: 0; }
+
+/* La definición elegida: siempre a la vista, arriba de la grilla */
+.pista-actual {
+  position: sticky; top: 0; z-index: 3;
+  background: var(--negro); color: var(--blanco);
+  padding: .7rem 1rem; margin-bottom: 1rem; border-radius: 10px;
+  font-size: 1.15rem; min-height: 3.5rem;
+}
+.pista-etiqueta { display: block; font-size: .8rem; }
+.pista-nombre { margin-right: .4em; text-decoration: underline; text-underline-offset: .2em; }
+
+.mesa { display: grid; gap: 1.5rem; }
+@media (min-width: 1000px) {
+  /* como el cuaderno abierto: definiciones a la izquierda y la grilla a la derecha */
+  .mesa { grid-template-columns: minmax(18rem, 2fr) 3fr; align-items: start; }
+  .definiciones { order: -1; }
+}
+
+.tablero-marco { min-width: 0; }
+
+/* ---------------------------------------------------------------- Grilla */
+.tablero {
+  --cols: 10; --filas: 10;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), var(--celda));
+  grid-auto-rows: var(--celda);
+  width: max-content;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 10px;           /* para que el foco no se corte */
+  margin: 0 auto;
+  position: relative;
+}
+.tablero.rosco { row-gap: calc(var(--celda) * .15); }
+
+.casilla {
+  position: relative;
+  width: var(--celda); height: var(--celda);
+}
+.casilla input {
+  display: block;
+  width: 100%; height: 100%;
+  margin: 0; padding: 0;
+  border: 3px solid var(--negro);
+  border-radius: 0;
+  background: var(--blanco);
+  color: var(--negro);
+  font: inherit;
+  font-size: calc(var(--celda) * .6);
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+  caret-color: transparent;
+  -webkit-appearance: none; appearance: none;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+/* las casillas comparten borde, como en el papel: cada una se mete 3px sobre la de al lado */
+.casilla { width: calc(var(--celda) + 3px); height: calc(var(--celda) + 3px); }
+.casilla.en-palabra { z-index: 1; }
+.casilla:focus-within { z-index: 2; }
+.casilla.en-palabra input { background: var(--gris); border-width: 6px; }
+.casilla input:focus { background: var(--negro); color: var(--blanco); }
+.casilla .numero {
+  position: absolute; left: 9px; top: 8px; z-index: 1;
+  font-size: calc(var(--celda) * .26); line-height: 1; pointer-events: none;
+}
+.casilla input:focus ~ .numero, .casilla input:focus + .numero { color: var(--blanco); }
+/* letra equivocada (después de "Revisar"): borde cortado y una cruz en la esquina */
+.casilla.mal input { border-style: dashed; }
+.casilla.mal::after {
+  content: "✗"; position: absolute; right: 2px; bottom: 0; z-index: 1;
+  font-size: calc(var(--celda) * .32); line-height: 1; pointer-events: none;
+  background: var(--blanco); color: var(--negro); padding: 0 2px; border: 2px solid var(--negro);
+}
+/* letra puesta por la ayuda: subrayada */
+.casilla.ayudada input { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
+
+.rotulo {
+  display: flex; align-items: center; justify-content: flex-end;
+  padding-right: .3em; font-size: calc(var(--celda) * .5);
+}
+.circulo {
+  display: flex; align-items: center; justify-content: center;
+  border: 5px solid var(--negro); border-radius: 50%;
+  margin: 3px 10% 3px 0;
+  font-size: calc(var(--celda) * .55);
+}
+.flecha { display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; pointer-events: none; }
+.flecha::before {
+  content: ""; width: 0; height: 0;
+  border-left: calc(var(--celda) * .3) solid transparent;
+  border-right: calc(var(--celda) * .3) solid transparent;
+  border-top: calc(var(--celda) * .5) solid var(--negro);
+}
+.marco-escondida {
+  border: 10px solid var(--negro);
+  margin: -5px; pointer-events: none; z-index: 2;
+}
+
+.aviso-ancho { font-size: .95rem; border-left: 8px solid var(--negro); padding-left: .6rem; }
+
+.acciones {
+  display: grid; gap: .8rem; margin: 1.2rem 0 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+
+.mensaje {
+  border: var(--borde) solid var(--negro); border-radius: 10px;
+  padding: .8rem 1rem; font-size: 1.1rem; min-height: 3.4rem;
+}
+.mensaje.festejo { background: var(--negro); color: var(--blanco); font-size: 1.3rem; }
+
+/* ---------------------------------------------------------------- Definiciones */
+.definiciones h3 { border-bottom: var(--borde) solid var(--negro); padding-bottom: .2rem; }
+.definiciones h4 { font-size: 1.05rem; margin: 1rem 0 .4rem; border-bottom: 2px solid var(--negro); }
+.lista-pistas { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+.pista {
+  display: flex; gap: .6em; width: 100%;
+  font: inherit; font-size: 1rem; text-align: left;
+  color: var(--negro); background: var(--blanco);
+  border: 3px solid var(--negro); border-radius: 8px;
+  padding: .5rem .7rem; cursor: pointer; touch-action: manipulation;
+}
+.pista .pista-num { min-width: 2.2em; flex-shrink: 0; }
+.pista[aria-current="true"] { background: var(--negro); color: var(--blanco); }
+.pista[aria-current="true"] .pista-num::before { content: "▶ "; }
+.pista.escondida-pista { border-width: 6px; }
+
+/* ---------------------------------------------------------------- Formulario */
+fieldset {
+  border: var(--borde) solid var(--negro); border-radius: 10px;
+  margin: 0 0 1.2rem; padding: .8rem 1rem 1rem;
+}
+legend { font-size: 1.15rem; padding: 0 .4rem; }
+.expertos { border-style: dashed; }
+
+.casilla-opcion {
+  display: flex; align-items: center; gap: .8rem;
+  min-height: 3.2rem; padding: .3rem .4rem; cursor: pointer; font-size: 1.1rem;
+}
+.casilla-opcion input {
+  width: 2.2rem; height: 2.2rem; margin: 0; flex-shrink: 0;
+  accent-color: var(--negro); cursor: pointer;
+}
+.hoja { display: inline-block; border: 4px solid var(--negro); flex-shrink: 0; }
+.hoja-vertical { width: 1.6rem; height: 2.2rem; }
+.hoja-apaisada { width: 2.2rem; height: 1.6rem; }
+
+.campo { display: block; margin-bottom: .8rem; font-size: 1rem; }
+.campo input, .contador input {
+  display: block; width: 100%; margin-top: .3rem;
+  font: inherit; font-size: 1.15rem; color: var(--negro); background: var(--blanco);
+  border: var(--borde) solid var(--negro); border-radius: 8px;
+  min-height: 3.2rem; padding: .3rem .7rem;
+}
+.campos-numeros { display: grid; gap: 0 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+.campos-numeros .campo { display: flex; flex-direction: column; justify-content: space-between; }
+
+.contador { display: flex; align-items: center; gap: .6rem; }
+.contador input { width: 6rem; margin: 0; text-align: center; font-size: 1.4rem; }
+.contador .boton { font-size: 1.6rem; min-width: 4rem; min-height: 3.2rem; }
+
+/* ---------------------------------------------------------------- Vista previa */
+.vista-previa { margin-top: 2rem; }
+.paginas { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
+.doble { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; background: var(--negro); border: 3px solid var(--negro); }
+.doble svg { display: block; width: 100%; height: auto; background: var(--blanco); }
+.doble .vacia { background: #fff0; }
+.doble-num { font-size: .85rem; margin: .2rem 0 0; }
+
+/* lugar donde se arma cada página del PDF (fuera de la vista) */
+.lienzo-pdf { position: absolute; left: -10000px; top: 0; width: 10px; height: 10px; overflow: hidden; }
+
+/* ---------------------------------------------------------------- Modo de alto contraste de Windows */
+@media (forced-colors: active) {
+  .casilla input:focus, .pista[aria-current="true"], .seccion[aria-current="page"], .pista-actual, .boton.principal, .mensaje.festejo {
+    forced-color-adjust: none; background: Highlight; color: HighlightText;
+  }
+  .circulo, .flecha::before, .marco-escondida { forced-color-adjust: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boton:active { transform: none; }
+}

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Juegos de palabras en letra grande</title>
+<meta name="description" content="Crucigramas, palabra escondida y rosco en letra grande y alto contraste. Para jugar en la pantalla o imprimir un cuaderno en PDF.">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+
+<header class="cabecera">
+  <h1>Juegos de palabras en letra grande</h1>
+  <div class="tamano" role="group" aria-labelledby="tamano-titulo">
+    <span id="tamano-titulo">Tamaño de la letra:</span>
+    <button type="button" class="boton chico" id="letra-menos">A− Más chica</button>
+    <button type="button" class="boton chico" id="letra-mas">A+ Más grande</button>
+  </div>
+</header>
+
+<nav class="secciones" aria-label="¿Qué querés hacer?">
+  <button type="button" class="boton grande seccion" id="ir-jugar" aria-controls="jugar">Jugar en la pantalla</button>
+  <button type="button" class="boton grande seccion" id="ir-imprimir" aria-controls="imprimir">Imprimir un cuaderno en papel</button>
+</nav>
+
+<main id="contenido" tabindex="-1">
+
+  <!-- ============================================================ JUGAR -->
+  <section id="jugar" aria-labelledby="jugar-titulo">
+
+    <div id="elegir">
+      <h2 id="jugar-titulo">¿A qué querés jugar?</h2>
+      <p class="explica">Tocá uno de los tres juegos.</p>
+      <div class="opciones-juego">
+        <button type="button" class="boton tarjeta" data-tipo="crucigrama">
+          <span class="tarjeta-titulo">Crucigrama</span>
+          <span class="tarjeta-texto">Palabras que se cruzan, horizontales y verticales.</span>
+        </button>
+        <button type="button" class="boton tarjeta" data-tipo="escondida">
+          <span class="tarjeta-titulo">Palabra escondida</span>
+          <span class="tarjeta-texto">Una palabra por fila. En la columna remarcada aparece otra palabra.</span>
+        </button>
+        <button type="button" class="boton tarjeta" data-tipo="rosco">
+          <span class="tarjeta-titulo">Rosco</span>
+          <span class="tarjeta-texto">Una palabra por cada letra del abecedario.</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="partida" hidden>
+      <div class="barra-partida">
+        <h2 id="partida-titulo" tabindex="-1">Crucigrama</h2>
+        <div class="botones-fila">
+          <button type="button" class="boton" id="juego-nuevo">Otro juego igual</button>
+          <button type="button" class="boton" id="cambiar-juego">Elegir otro juego</button>
+        </div>
+      </div>
+
+      <div class="ayuda" id="ayuda" aria-labelledby="ayuda-titulo">
+        <h3 id="ayuda-titulo">Cómo se juega</h3>
+        <p id="ayuda-juego"></p>
+        <p>Tocá una casilla y escribí con el teclado. La casilla elegida se ve negra; la palabra elegida, en gris y con borde grueso. Para cambiar de palabra, tocá otra casilla o una definición.</p>
+      </div>
+
+      <div class="pista-actual" id="pista-actual" aria-live="polite">
+        <span class="pista-etiqueta">Definición elegida:</span>
+        <span id="pista-nombre" class="pista-nombre"></span>
+        <span id="pista-texto" class="pista-texto"></span>
+      </div>
+
+      <div class="mesa">
+        <div class="tablero-marco">
+          <div id="tablero" class="tablero" role="group" aria-label="Grilla del juego"></div>
+          <p id="aviso-ancho" class="aviso-ancho" hidden>La grilla es más ancha que la pantalla: deslizá la grilla hacia los costados para ver el resto.</p>
+
+          <div class="acciones" role="group" aria-label="Ayudas">
+            <button type="button" class="boton" id="revisar">Revisar mis letras</button>
+            <button type="button" class="boton" id="mostrar-letra">Mostrar una letra</button>
+            <button type="button" class="boton" id="ver-solucion">Ver la solución</button>
+          </div>
+          <p class="mensaje" id="mensaje" role="status">Tocá una casilla para empezar.</p>
+        </div>
+
+        <div class="definiciones" id="definiciones" aria-labelledby="definiciones-titulo">
+          <h3 id="definiciones-titulo">Definiciones</h3>
+          <div id="lista-definiciones"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ IMPRIMIR -->
+  <section id="imprimir" aria-labelledby="imprimir-titulo" hidden>
+    <h2 id="imprimir-titulo">Imprimir un cuaderno en papel</h2>
+    <p class="explica">Elegí las opciones y tocá el botón de abajo. Se arma un PDF en hojas A4 para imprimir: definiciones a la izquierda, grilla a la derecha y las soluciones al final.</p>
+
+    <form id="form-cuaderno" novalidate>
+      <fieldset>
+        <legend>1. ¿Qué juegos querés en el cuaderno?</legend>
+        <p class="explica-campo">Podés marcar uno, dos o los tres. Si marcás varios, se van alternando.</p>
+        <label class="casilla-opcion"><input type="checkbox" name="tipo" value="escondida" checked> Palabra escondida</label>
+        <label class="casilla-opcion"><input type="checkbox" name="tipo" value="crucigrama" checked> Crucigrama</label>
+        <label class="casilla-opcion"><input type="checkbox" name="tipo" value="rosco" checked> Rosco</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>2. ¿Cuántos juegos?</legend>
+        <div class="contador">
+          <button type="button" class="boton chico" id="menos-juegos" aria-label="Uno menos">−</button>
+          <label class="oculto-visual" for="juegos">Cantidad de juegos</label>
+          <input type="number" id="juegos" name="juegos" value="20" min="1" max="60" inputmode="numeric">
+          <button type="button" class="boton chico" id="mas-juegos" aria-label="Uno más">+</button>
+        </div>
+        <p class="explica-campo">Entre 1 y 60. Cada juego ocupa una hoja de cada lado (el rosco, tres).</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>3. ¿Cómo van las hojas?</legend>
+        <label class="casilla-opcion"><input type="radio" name="orientacion" value="vertical" checked>
+          <span class="hoja hoja-vertical" aria-hidden="true"></span> Verticales (paradas)</label>
+        <label class="casilla-opcion"><input type="radio" name="orientacion" value="apaisado">
+          <span class="hoja hoja-apaisada" aria-hidden="true"></span> Apaisadas (acostadas)</label>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. Tapa del cuaderno</legend>
+        <label class="campo" for="titulo">Título
+          <input type="text" id="titulo" name="titulo" value="Palabras Cruzadas" maxlength="60"></label>
+        <label class="campo" for="subtitulo">Texto debajo del título
+          <input type="text" id="subtitulo" name="subtitulo" value="Letra grande" maxlength="80"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>5. Número para repetir (no hace falta)</legend>
+        <label class="campo" for="semilla">Si ponés el mismo número, sale el mismo cuaderno. Dejalo vacío para uno nuevo.
+          <input type="text" id="semilla" name="semilla" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></label>
+      </fieldset>
+
+      <fieldset class="expertos">
+        <legend>Opciones para expertos (no hace falta cambiarlas)</legend>
+        <label class="campo" for="principales">Palabras escondidas elegidas a mano, separadas por coma (ejemplo: mate, abuela, tango)
+          <input type="text" id="principales" name="principales" autocomplete="off"></label>
+        <div class="campos-numeros">
+          <label class="campo" for="palabras">Palabras por crucigrama
+            <input type="number" id="palabras" name="palabras" value="10" min="4" max="16"></label>
+          <label class="campo" for="casilla">Casilla mínima del crucigrama, en mm
+            <input type="number" id="casilla" name="casilla" value="17" min="15" max="30" step="0.5"></label>
+          <label class="campo" for="ancho">Casillas por fila en palabra escondida (máximo)
+            <input type="number" id="ancho" name="ancho" value="10" min="6" max="14"></label>
+          <label class="campo" for="min">Largo mínimo de la palabra escondida
+            <input type="number" id="min" name="min" value="4" min="3" max="10"></label>
+          <label class="campo" for="max">Largo máximo de la palabra escondida
+            <input type="number" id="max" name="max" value="7" min="3" max="10"></label>
+        </div>
+      </fieldset>
+
+      <button type="submit" class="boton grande principal" id="armar-pdf">Armar y descargar el PDF</button>
+      <p class="mensaje" id="estado-pdf" role="status" aria-live="polite">Cuando esté listo, el PDF se descarga solo.</p>
+      <button type="button" class="boton" id="descargar-otra-vez" hidden>Descargar el PDF otra vez</button>
+    </form>
+
+    <div id="vista-previa" class="vista-previa" hidden>
+      <h3 tabindex="-1" id="vista-previa-titulo">Así quedó el cuaderno</h3>
+      <p class="explica-campo">Las páginas de a dos, como el cuaderno abierto.</p>
+      <div id="paginas" class="paginas"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <p>Todo se arma en tu computadora o tablet: no se manda nada por internet.</p>
+</footer>
+
+<div id="lienzo-pdf" class="lienzo-pdf" aria-hidden="true"></div>
+
+<script src="palabras.js"></script>
+<script src="js/motor.js"></script>
+<script src="vendor/jspdf.umd.min.js" defer></script>
+<script src="vendor/svg2pdf.umd.min.js" defer></script>
+<script src="js/pdf.js" defer></script>
+<script src="js/app.js" defer></script>
+</body>
+</html>

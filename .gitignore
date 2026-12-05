@@ -1,0 +1,14 @@
+salida/
+web/dist/
+__pycache__/
+*.pyc
+
+# secretos: nunca commitear
+.env
+.env.*
+
+# sistema / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.claude/settings.local.json
