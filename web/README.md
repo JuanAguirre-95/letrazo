@@ -132,7 +132,7 @@ web/
 ```
 
 Es el mismo esquema que Loud Atlas: HTML y JavaScript sin framework, un `build.js` con Node que arma `dist/`
-y Cloudflare Pages conectado al repositorio de GitHub.
+y Cloudflare (Workers) conectado al repositorio de GitHub.
 
 Para el PDF, Arial pasa a Helvetica, que viene en todos los PDF: tiene las mismas medidas, la Ñ y las tildes.
 Como no lleva fuentes adentro, un cuaderno de 20 juegos pesa unos 120 KB.
@@ -142,7 +142,9 @@ Como no lleva fuentes adentro, un cuaderno de 20 juegos pesa unos 120 KB.
 Una diferencia con el script: **el mismo número de semilla da cuadernos distintos en Python y en la web.**
 Cada uno tiene su propio azar, pero en cada uno la misma semilla siempre repite el mismo cuaderno.
 
-## Publicar en Cloudflare Pages (deploy automático desde GitHub)
+## Publicar en Cloudflare (deploy automático desde GitHub)
+
+Está publicada como **Worker** de Cloudflare con archivos estáticos: <https://letrazo.juanix3000.workers.dev>.
 
 ### 1. Subir el proyecto a GitHub (una sola vez)
 
@@ -162,34 +164,27 @@ O con la CLI de GitHub, todo junto:
 gh repo create letrazo --public --source . --push
 ```
 
-### 2. Conectar Cloudflare Pages (una sola vez)
+### 2. Conectar Cloudflare (una sola vez)
 
-1. Entrá a <https://dash.cloudflare.com> → **Workers & Pages** → **Create** → pestaña **Pages** →
-   **Connect to Git**.
+1. Entrá a <https://dash.cloudflare.com> → **Workers & Pages** → **Create** → **Import a repository**.
 2. Autorizá a Cloudflare a leer GitHub, si todavía no lo hiciste para Loud Atlas, y elegí el repositorio `letrazo`.
 3. Configuración del build:
 
    | Campo | Valor |
    |---|---|
-   | Production branch | `main` |
-   | Framework preset | `None` |
+   | Project name | `letrazo` (tiene que coincidir con `name` en `wrangler.jsonc`) |
    | Build command | `node web/tools/build.js` |
-   | Build output directory | `web/dist` |
-   | Root directory | *(vacío)* |
+   | Deploy command | `npx wrangler deploy` |
+   | Root directory | *(vacío)*: **no** `web/dist`, que todavía no existe cuando Cloudflare baja el repo |
 
-   Si el build se queja de la versión de Node, agregá la variable de entorno `NODE_VERSION` = `20` en
-   **Settings → Variables and Secrets**.
-4. **Save and Deploy**. Poné `letrazo` como nombre del proyecto y queda publicada en `https://letrazo.pages.dev`. Si ese nombre ya está tomado, Cloudflare le agrega unas letras al final.
+4. **Deploy**. Queda en `https://letrazo.<tu-subdominio>.workers.dev`.
 
-El repo trae `wrangler.jsonc` con `pages_build_output_dir: ./web/dist`, así que Pages publica esa
-carpeta aunque en el panel diga otra cosa. Ojo: tiene que ser un proyecto de **Pages**. Si en la
-configuración aparece *Deploy command: `npx wrangler deploy`*, es un Worker y no va a andar con este archivo.
+`wrangler.jsonc`, en la raíz del repo, le dice a Wrangler que suba la carpeta `web/dist`. El archivo
+`_headers` de esa carpeta (lo escribe `build.js`) pone la política de seguridad y el caché.
 
 ### 3. Desde ahí, es automático
 
 - Cada `git push` a `main` vuelve a publicar la página, con las pruebas incluidas.
-- Cada rama o pull request tiene su propia dirección de prueba (*preview*).
 - Si querés un dominio propio, se agrega en **Custom domains**.
 
-También se puede subir a mano: corré `node web/tools/build.js` y arrastrá la carpeta `web/dist` a
-**Workers & Pages → Create → Pages → Upload assets**.
+También se puede subir a mano desde esta carpeta: `node web/tools/build.js` y después `npx wrangler deploy`.

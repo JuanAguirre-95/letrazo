@@ -1,8 +1,12 @@
-// Configuración de Cloudflare Pages (archivos estáticos, sin funciones).
-// En el panel: Build command `node web/tools/build.js`, Root directory vacío.
-// La carpeta que se publica la dice pages_build_output_dir (web/dist, la arma build.js con su _headers).
+// Publicación en Cloudflare Workers (archivos estáticos, sin código de servidor):
+// https://letrazo.juanix3000.workers.dev
+// Cloudflare corre `node web/tools/build.js` y después `npx wrangler deploy`, que sube web/dist.
+// web/dist/_headers (lo escribe build.js) pone la política de seguridad y el caché.
+// En el panel, Root directory tiene que quedar vacío (web/dist no existe hasta que corre el build).
 {
   "name": "letrazo",
-  "pages_build_output_dir": "./web/dist",
-  "compatibility_date": "2025-09-01"
+  "compatibility_date": "2025-09-01",
+  "assets": {
+    "directory": "./web/dist"
+  }
 }

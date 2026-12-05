@@ -1,7 +1,7 @@
 # Letrazo: juegos de palabras en letra grande
 
 > **También hay una versión web** en [`web/`](web/README.md): sirve para jugar en la pantalla y para armar el PDF en el
-> navegador, y se publica en Cloudflare Pages. Usa este mismo `palabras.txt`.
+> navegador, y está publicada en <https://letrazo.juanix3000.workers.dev>. Usa este mismo `palabras.txt`.
 
 Genera cuadernos de juegos de palabras para imprimir, pensados para personas con baja visión:
 fondo blanco, todo en negro, bordes gruesos y letra muy grande (definiciones de 22 a 31 pt, en negrita).
