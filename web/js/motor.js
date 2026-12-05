@@ -693,7 +693,9 @@
     const cx = ANCHO / 2;
     const c = [`<rect x="12" y="12" width="${num(ANCHO - 24)}" height="${num(ALTO - 24)}" fill="none" ` +
       `stroke="${NEGRO}" stroke-width="3"/>`];
-    let y = ALTO * 0.32;
+    // en apaisado la hoja es baja: el título arranca más arriba para que "TOMO X DE Y"
+    // no quede pegado a los renglones de abajo
+    let y = ALTO * (apaisado() ? 0.22 : 0.32);
     const lineasTitulo = envolver(titulo, 14);
     for (const l of (lineasTitulo.length ? lineasTitulo : [''])) { c.push(texto(cx, y, l, 20, 'middle')); y += 24; }
     if (subtitulo) {
@@ -738,11 +740,14 @@
       const xc = x0 + col * (w + sep);
       const yH = yIni + 11;
       // en apaisado la columna es angosta: "Escondida" en vez de "Palabra escondida"
-      const xTipo = xc + 0.15 * w, xPag = xc + (ncols === 1 ? 0.70 : 0.74) * w;
-      c.push(texto(xc, yH, 'Juego', 6.5));
-      c.push(texto(xTipo, yH, 'Tipo', 6.5));
-      c.push(texto(xPag, yH, 'Página', 6.5, 'end'));
-      c.push(texto(xc + w, yH, 'Solución', 6.5, 'end'));
+      // "Tipo" a 24 mm como mínimo: si no, en apaisado se pega a "Juego" y se lee "JuegoTipo"
+      const xTipo = xc + Math.max(0.15 * w, 24.0), xPag = xc + (ncols === 1 ? 0.70 : 0.74) * w;
+      // en la columna angosta los encabezados van un poco más chicos para que no se toquen
+      const tamCab = ncols === 1 ? 6.5 : 6.0;
+      c.push(texto(xc, yH, 'Juego', tamCab));
+      c.push(texto(xTipo, yH, 'Tipo', tamCab));
+      c.push(texto(xPag, yH, 'Página', tamCab, 'end'));
+      c.push(texto(xc + w, yH, 'Solución', tamCab, 'end'));
       c.push(`<line x1="${f2(xc)}" y1="${f2(yH + 3)}" x2="${f2(xc + w)}" y2="${f2(yH + 3)}" stroke="${NEGRO}" stroke-width="1.0"/>`);
       bloque.forEach(([n, tipo, pag, sol], i) => {
         const base = yH + 3 + (i + 1) * FILA_INDICE;
