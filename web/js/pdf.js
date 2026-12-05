@@ -27,6 +27,10 @@
       DisplayDocTitle: true,
     });
 
+    // En la pantalla, de a dos páginas con la portada sola, como el cuaderno abierto:
+    // definiciones (pares) a la izquierda y grilla (impares) a la derecha.
+    doc.setDisplayMode('fullpage', 'tworight');
+
     const lienzo = document.getElementById('lienzo-pdf');
     for (let i = 0; i < paginas.length; i++) {
       avisar(i + 1, paginas.length);
