@@ -223,17 +223,37 @@
     }
   }
 
-  /** Tamaño de casilla según el ancho disponible: lo más grande posible, nunca menos de 44 px. */
+  const pantallaAncha = window.matchMedia('(min-width: 1000px)');
+
+  /**
+   * Tamaño de casilla: lo más grande posible sin pasarse del ancho (nada de correr la página de costado)
+   * y, si se puede, que la grilla entera entre en el alto de la pantalla debajo de la definición.
+   * Por el alto nunca baja de 56 px (dedos y vista); por el ancho, nunca de 44 px.
+   */
   function ajustarCelda() {
     const marco = document.querySelector('.tablero-marco');
     if (!marco || !partida || $('jugar').hidden) return;
+    const altoPista = $('pista-actual').offsetHeight;
+    document.documentElement.style.setProperty('--alto-pista', altoPista + 'px');
     const disponible = marco.clientWidth - 24;
-    const maximo = Math.round(70 * ESCALAS[escala]);
-    const celda = Math.max(44, Math.min(maximo, Math.floor(disponible / partida.cols) - 3));
+    const maximo = Math.round(76 * ESCALAS[escala]);
+    const porAncho = Math.floor(disponible / partida.cols) - 3;
+    let celda = Math.min(maximo, porAncho);
+    if (partida.tipo !== 'rosco') {   // el rosco es una lista larga: se recorre bajando
+      const altoLibre = window.innerHeight - altoPista - 48;
+      celda = Math.min(celda, Math.max(56, Math.floor(altoLibre / partida.filas) - 3));
+    }
+    celda = Math.max(44, celda);
     $('tablero').style.setProperty('--celda', celda + 'px');
-    $('aviso-ancho').hidden = celda * partida.cols <= disponible;
+    $('aviso-ancho').hidden = (celda + 3) * partida.cols <= disponible + 6;
   }
-  window.addEventListener('resize', () => { if (partida) ajustarCelda(); });
+  let esperaAjuste = null;
+  const alCambiarTamano = () => {
+    clearTimeout(esperaAjuste);
+    esperaAjuste = setTimeout(() => { if (partida) ajustarCelda(); }, 60);
+  };
+  window.addEventListener('resize', alCambiarTamano);
+  window.addEventListener('orientationchange', alCambiarTamano);
 
   function etiquetar(kk, id) {
     const w = palabra(id);
@@ -266,6 +286,15 @@
       etiquetar(kk, id);
     }
     document.querySelectorAll('.pista').forEach(b => b.setAttribute('aria-current', b.dataset.id === id ? 'true' : 'false'));
+    // con la pantalla ancha, la lista de definiciones tiene su propio desplazamiento: mostrar la elegida
+    if (pantallaAncha.matches) {
+      const b = document.querySelector(`.pista[data-id="${id}"]`);
+      const lista = $('definiciones');
+      if (b && lista.scrollHeight > lista.clientHeight) {
+        const arriba = b.offsetTop - lista.offsetTop, abajo = arriba + b.offsetHeight;
+        if (arriba < lista.scrollTop || abajo > lista.scrollTop + lista.clientHeight) lista.scrollTop = arriba - 60;
+      }
+    }
     $('pista-nombre').textContent = w.nombre + ':';
     $('pista-texto').textContent = w.pista;
   }
@@ -533,12 +562,31 @@
   // ============================================================ IMPRIMIR
   const form = $('form-cuaderno');
   const cantidad = $('juegos');
-  const ajustarCantidad = d => {
-    const n = Math.min(60, Math.max(1, (parseInt(cantidad.value, 10) || 0) + d));
-    cantidad.value = n;
+  const tomosCampo = $('tomos');
+  const MAX_JUEGOS = 60;   // más que esto puede colgar una tablet; para más, otro cuaderno con otro número
+  function actualizarAvisos() {
+    const n = parseInt(cantidad.value, 10) || 0;
+    const t = parseInt(tomosCampo.value, 10) || 1;
+    $('aviso-grande').hidden = n <= 30;
+    if (t > 1) {
+      const porTomo = Math.max(1, Math.floor(n / t));
+      $('explica-tomos').textContent = `Se arman ${Math.min(t, n)} PDF, de unos ${porTomo} juegos cada uno. ` +
+        'Cada tomo tiene su tapa, su índice y sus soluciones. La numeración de los juegos sigue de un tomo al otro.';
+    } else {
+      $('explica-tomos').textContent = '1 = un solo cuaderno. Con más tomos, los juegos se reparten en varios cuadernos más finitos: ' +
+        'cada uno es un PDF con su tapa, su índice y sus soluciones.';
+    }
+  }
+  const ajustar = (campo, d, max) => {
+    campo.value = Math.min(max, Math.max(1, (parseInt(campo.value, 10) || 0) + d));
+    actualizarAvisos();
   };
-  $('menos-juegos').addEventListener('click', () => ajustarCantidad(-1));
-  $('mas-juegos').addEventListener('click', () => ajustarCantidad(1));
+  $('menos-juegos').addEventListener('click', () => ajustar(cantidad, -1, MAX_JUEGOS));
+  $('mas-juegos').addEventListener('click', () => ajustar(cantidad, 1, MAX_JUEGOS));
+  $('menos-tomos').addEventListener('click', () => ajustar(tomosCampo, -1, 10));
+  $('mas-tomos').addEventListener('click', () => ajustar(tomosCampo, 1, 10));
+  cantidad.addEventListener('input', actualizarAvisos);
+  tomosCampo.addEventListener('input', actualizarAvisos);
 
   function leerOpciones() {
     const tipos = [...form.querySelectorAll('input[name="tipo"]:checked')].map(x => x.value);
@@ -552,7 +600,8 @@
     return {
       tipo: tipos.length === 3 ? 'mixto' : tipos.join(','),
       tiposElegidos: tipos.length,
-      juegos: Math.round(numero('juegos', 20, 1, 60)),
+      juegos: Math.round(numero('juegos', 20, 1, MAX_JUEGOS)),
+      tomos: Math.round(numero('tomos', 1, 1, 10)),
       orientacion: form.querySelector('input[name="orientacion"]:checked').value,
       titulo: $('titulo').value.trim() || 'Palabras Cruzadas',
       subtitulo: $('subtitulo').value.trim(),
@@ -565,8 +614,6 @@
     };
   }
 
-  let ultimo = null;  // { doc, nombre }
-
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const op = leerOpciones();
@@ -577,33 +624,60 @@
       return;
     }
     const boton = $('armar-pdf');
+    const descargas = $('descargas');
     boton.disabled = true;
     boton.textContent = 'Armando el cuaderno…';
-    $('descargar-otra-vez').hidden = true;
+    descargas.hidden = true;
+    descargas.innerHTML = '';
+    $('vista-previa').hidden = true;
     try {
       const r = await globalThis.Cuaderno.armar(TEXTO, op, txt => { estado.textContent = txt; });
-      ultimo = r;
-      r.doc.save(r.nombre);
-      estado.textContent = `Listo: se descargó «${r.nombre}», con ${r.paginas.length} páginas y ${r.juegos.length} juegos. ` +
-        `Número para repetir este cuaderno: ${r.semilla}.`;
-      $('descargar-otra-vez').hidden = false;
+      const paginas = r.archivos.reduce((s, a) => s + a.paginas, 0);
+      // Un botón por PDF: tocarlo es lo más seguro para que la tablet deje descargar.
+      for (const archivo of r.archivos) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'boton grande principal';
+        b.textContent = archivo.tomo.numero
+          ? `Descargar el tomo ${archivo.tomo.numero} (juegos ${archivo.tomo.desde} al ${archivo.tomo.hasta}, ${archivo.paginas} páginas)`
+          : `Descargar el PDF (${archivo.paginas} páginas)`;
+        b.addEventListener('click', () => {
+          globalThis.Cuaderno.descargar(archivo);
+          estado.textContent = `Se descargó «${archivo.nombre}». Si no lo ves, buscalo en la carpeta de descargas.`;
+        });
+        descargas.appendChild(b);
+      }
+      descargas.hidden = false;
+      const resumen = r.archivos.length > 1
+        ? `Listo: ${r.juegos.length} juegos en ${r.archivos.length} tomos (${paginas} páginas en total). Tocá cada botón para descargar cada tomo.`
+        : `Listo: ${r.juegos.length} juegos, ${paginas} páginas.`;
+      estado.textContent = `${resumen} Número para repetir este cuaderno: ${r.semilla}.`;
+      // con un solo PDF, se intenta descargar solo (si el navegador no lo deja, queda el botón)
+      if (r.archivos.length === 1) {
+        try { globalThis.Cuaderno.descargar(r.archivos[0]); } catch (err) { /* queda el botón */ }
+      }
       mostrarVistaPrevia(r);
+      descargas.querySelector('button').focus();
     } catch (err) {
       console.error(err);
-      estado.textContent = 'No se pudo armar el PDF: ' + (err && err.message ? err.message : err) + '. Probá otra vez.';
+      estado.textContent = 'No se pudo armar el PDF: ' + (err && err.message ? err.message : err) + '. Probá otra vez, o con menos juegos.';
     } finally {
       boton.disabled = false;
-      boton.textContent = 'Armar y descargar el PDF';
+      boton.textContent = 'Armar el cuaderno en PDF';
     }
   });
-  $('descargar-otra-vez').addEventListener('click', () => { if (ultimo) ultimo.doc.save(ultimo.nombre); });
 
   function mostrarVistaPrevia(r) {
     const cont = $('paginas');
     cont.innerHTML = '';
+    // Vista previa del primer tomo (con muchos tomos, mostrar todo sería pesado para una tablet)
+    const tomo = r.tomos[0];
+    $('vista-previa-explica').textContent = (r.tomos.length > 1 ? `Tomo 1 de ${r.tomos.length}. ` : '') +
+      'Las páginas de a dos, como el cuaderno abierto.';
+    const lista = tomo.paginas;
     // de a dos, como el cuaderno abierto: la portada sola a la derecha, después izquierda + derecha
-    const pares = [[null, r.paginas[0]]];
-    for (let i = 1; i < r.paginas.length; i += 2) pares.push([r.paginas[i], r.paginas[i + 1] || null]);
+    const pares = [[null, lista[0]]];
+    for (let i = 1; i < lista.length; i += 2) pares.push([lista[i], lista[i + 1] || null]);
     pares.forEach((par, n) => {
       const fig = document.createElement('figure');
       fig.style.margin = '0';
@@ -627,6 +701,7 @@
 
   // ============================================================ Inicio
   aplicarEscala();
+  actualizarAvisos();
   const anterior = guardado.leer('partida', null);
   if (anterior && anterior.juego && NOMBRES[anterior.tipo]) {
     try {

@@ -115,10 +115,22 @@
           <button type="button" class="boton chico" id="mas-juegos" aria-label="Uno más">+</button>
         </div>
         <p class="explica-campo">Entre 1 y 60. Cada juego ocupa una hoja de cada lado (el rosco, tres).</p>
+        <p class="explica-campo" id="aviso-grande" hidden>Un cuaderno grande puede tardar uno o dos minutos en una tablet. Mientras se arma, no cierres la página.</p>
       </fieldset>
 
       <fieldset>
-        <legend>3. ¿Cómo van las hojas?</legend>
+        <legend>3. ¿En cuántos tomos?</legend>
+        <div class="contador">
+          <button type="button" class="boton chico" id="menos-tomos" aria-label="Un tomo menos">−</button>
+          <label class="oculto-visual" for="tomos">Cantidad de tomos</label>
+          <input type="number" id="tomos" name="tomos" value="1" min="1" max="10" inputmode="numeric">
+          <button type="button" class="boton chico" id="mas-tomos" aria-label="Un tomo más">+</button>
+        </div>
+        <p class="explica-campo" id="explica-tomos">1 = un solo cuaderno. Con más tomos, los juegos se reparten en varios cuadernos más finitos: cada uno es un PDF con su tapa, su índice y sus soluciones.</p>
+      </fieldset>
+
+      <fieldset>
+        <legend>4. ¿Cómo van las hojas?</legend>
         <label class="casilla-opcion"><input type="radio" name="orientacion" value="vertical" checked>
           <span class="hoja hoja-vertical" aria-hidden="true"></span> Verticales (paradas)</label>
         <label class="casilla-opcion"><input type="radio" name="orientacion" value="apaisado">
@@ -126,7 +138,7 @@
       </fieldset>
 
       <fieldset>
-        <legend>4. Tapa del cuaderno</legend>
+        <legend>5. Tapa del cuaderno</legend>
         <label class="campo" for="titulo">Título
           <input type="text" id="titulo" name="titulo" value="Palabras Cruzadas" maxlength="60"></label>
         <label class="campo" for="subtitulo">Texto debajo del título
@@ -134,7 +146,7 @@
       </fieldset>
 
       <fieldset>
-        <legend>5. Número para repetir (no hace falta)</legend>
+        <legend>6. Número para repetir (no hace falta)</legend>
         <label class="campo" for="semilla">Si ponés el mismo número, sale el mismo cuaderno. Dejalo vacío para uno nuevo.
           <input type="text" id="semilla" name="semilla" inputmode="numeric" pattern="[0-9]*" autocomplete="off"></label>
       </fieldset>
@@ -157,14 +169,26 @@
         </div>
       </fieldset>
 
-      <button type="submit" class="boton grande principal" id="armar-pdf">Armar y descargar el PDF</button>
-      <p class="mensaje" id="estado-pdf" role="status" aria-live="polite">Cuando esté listo, el PDF se descarga solo.</p>
-      <button type="button" class="boton" id="descargar-otra-vez" hidden>Descargar el PDF otra vez</button>
+      <button type="submit" class="boton grande principal" id="armar-pdf">Armar el cuaderno en PDF</button>
+      <p class="mensaje" id="estado-pdf" role="status" aria-live="polite">Cuando esté listo, aparece el botón para descargarlo.</p>
+      <div id="descargas" class="descargas" hidden></div>
     </form>
+
+    <div class="como-imprimir" aria-labelledby="como-imprimir-titulo">
+      <h3 id="como-imprimir-titulo">Cómo imprimirlo</h3>
+      <ul>
+        <li>Hojas <strong>A4</strong>, al <strong>100 %</strong> o "tamaño real". No elijas "ajustar a la página".</li>
+        <li>Imprimí <strong>doble faz</strong> (de los dos lados de la hoja).</li>
+        <li>Si las hojas son <strong>verticales</strong>, que de vuelta por el <strong>borde largo</strong>.</li>
+        <li>Si las hojas son <strong>apaisadas</strong>, que de vuelta por el <strong>borde corto</strong>.</li>
+        <li>El margen más ancho queda del lado del lomo, para anillar o abrochar.</li>
+        <li>En una tablet, el PDF queda en la carpeta de descargas (en iPad, en la app Archivos). Abrilo y tocá Compartir, después Imprimir.</li>
+      </ul>
+    </div>
 
     <div id="vista-previa" class="vista-previa" hidden>
       <h3 tabindex="-1" id="vista-previa-titulo">Así quedó el cuaderno</h3>
-      <p class="explica-campo">Las páginas de a dos, como el cuaderno abierto.</p>
+      <p class="explica-campo" id="vista-previa-explica">Las páginas de a dos, como el cuaderno abierto.</p>
       <div id="paginas" class="paginas"></div>
     </div>
   </section>

@@ -40,7 +40,7 @@
 
   const OPCIONES_POR_DEFECTO = {
     tipo: 'mixto', juegos: 20, titulo: 'Palabras Cruzadas', subtitulo: 'Letra grande',
-    orientacion: 'vertical', principales: '', min: 4, max: 7, ancho: 10, palabras: 10, casilla: 17.0,
+    orientacion: 'vertical', tomos: 1, principales: '', min: 4, max: 7, ancho: 10, palabras: 10, casilla: 17.0,
     semilla: null,
   };
 
@@ -413,7 +413,27 @@
   }
 
   // ============================================================ SVG
-  const f2 = n => (Math.round(n * 100) / 100).toFixed(2);
+  /** Como f"{n:.2f}" de Python: en un empate exacto (163.625) redondea al par; toFixed iría para arriba. */
+  function f2(n) {
+    // en binario, un empate exacto a 2 decimales solo pasa con ,125 ,375 ,625 y ,875 (n * 8 impar y exacto)
+    const octavos = n * 8;
+    if (Number.isInteger(octavos) && Math.abs(octavos % 2) === 1) {
+      const piso = Math.floor(n * 100);   // exacto para estos valores
+      return ((piso % 2 === 0 ? piso : piso + 1) / 100).toFixed(2);
+    }
+    return n.toFixed(2);
+  }
+
+  /** Como sum() de Python 3.12+, que suma floats con compensación (Neumaier): da exactamente lo mismo. */
+  function sumar(valores) {
+    let s = 0, c = 0;
+    for (const x of valores) {
+      const t = s + x;
+      c += Math.abs(s) >= Math.abs(x) ? (s - t) + x : (x - t) + s;
+      s = t;
+    }
+    return s + c;
+  }
   const num = n => String(Math.round(n * 10000) / 10000);
 
   function esc(t) {
@@ -598,7 +618,7 @@
       const cols = [];
       let resto = bloques;
       for (let k = ncols; k > 1; k--) {
-        const objetivo = resto.reduce((s, b) => s + b[0], 0) / k;
+        const objetivo = sumar(resto.map(b => b[0])) / k;
         let acum = 0, corte = resto.length;
         for (let i = 0; i < resto.length; i++) {
           if (acum + resto[i][0] / 2 > objetivo && i > 0) { corte = i; break; }
@@ -609,7 +629,7 @@
         resto = resto.slice(corte);
       }
       cols.push(resto);
-      const altoCols = cols.length ? Math.max(...cols.map(col => col.reduce((s, b) => s + b[0], 0))) : 0;
+      const altoCols = cols.length ? Math.max(...cols.map(col => sumar(col.map(b => b[0])))) : 0;
       const bloqueFinal = final ? envolver(final[1], Math.trunc((x1 - x0) / (tam * ANCHO_CARACTER))) : [];
       const total = altoCols + (final ? tam * 3.6 + bloqueFinal.length * altoLinea : 0);
       return [yIni + tam * 1.6 + total <= yFin && !demasiadoAncho,
@@ -667,21 +687,84 @@
   }
 
   // ============================================================ Páginas
-  function paginaPortada(titulo, subtitulo, juegos) {
+  /** numerados: [[número de juego, juego], ...]. tomo: [número, total] o null. */
+  function paginaPortada(titulo, subtitulo, numerados, tomo = null) {
+    const juegos = numerados.map(x => x[1]);
     const cx = ANCHO / 2;
     const c = [`<rect x="12" y="12" width="${num(ANCHO - 24)}" height="${num(ALTO - 24)}" fill="none" ` +
       `stroke="${NEGRO}" stroke-width="3"/>`];
-    let y = ALTO * 0.35;
-    const lineas = envolver(titulo, 14);
-    for (const l of (lineas.length ? lineas : [''])) { c.push(texto(cx, y, l, 20, 'middle')); y += 24; }
+    let y = ALTO * 0.32;
+    const lineasTitulo = envolver(titulo, 14);
+    for (const l of (lineasTitulo.length ? lineasTitulo : [''])) { c.push(texto(cx, y, l, 20, 'middle')); y += 24; }
     if (subtitulo) {
       for (const l of envolver(subtitulo, 26)) { c.push(texto(cx, y + 6, l, 11, 'middle')); y += 14; }
+    }
+    if (tomo) {
+      y += 18;
+      c.push(texto(cx, y, `TOMO ${tomo[0]} DE ${tomo[1]}`, 14, 'middle'));
     }
     const nombres = { escondida: 'palabra escondida', crucigrama: 'crucigramas', rosco: 'roscos' };
     const tipos = Object.keys(nombres).filter(t => juegos.some(j => j.tipo === t)).map(t => nombres[t]);
     const detalle = tipos.length === 1 ? tipos[0] : tipos.slice(0, -1).join(', ') + ' y ' + tipos[tipos.length - 1];
-    c.push(texto(cx, ALTO - 45, `${juegos.length} juegos: ${detalle}`, 9, 'middle', 'normal'));
+    const lineas = [`${juegos.length} juegos`, detalle[0].toUpperCase() + detalle.slice(1)];
+    if (tomo) lineas.push(`Juegos ${numerados[0][0]} al ${numerados[numerados.length - 1][0]}`);
+    lineas.forEach((l, k) => c.push(texto(cx, ALTO - 30 - 12 * (lineas.length - 1 - k), l, 9, 'middle', 'normal')));
     return svgPagina(c.join('\n'));
+  }
+
+  // ------------------------------------------------------------ Índice y números de página
+  const FILA_INDICE = 12.0;   // mm de alto de cada renglón del índice
+  const LETRA_INDICE = 8.0;   // mm (~23 pt)
+  const NOMBRE_CORTO = { escondida: 'Palabra escondida', crucigrama: 'Crucigrama', rosco: 'Rosco' };
+
+  /** [renglones por columna, columnas] que entran en una página de índice. */
+  function capacidadIndice() {
+    const yPrimera = MARGEN_SUP + ALTO_ENCABEZADO + 16;
+    return [Math.floor((ALTO - MARGEN_INF - yPrimera) / FILA_INDICE), apaisado() ? 2 : 1];
+  }
+
+  /** entradas: [[número de juego, tipo, página del juego, página de la solución], ...] */
+  function paginaIndice(entradas, esDerecha, k, total, tomo = null) {
+    const [x0, x1] = margenes(esDerecha);
+    const subt = total > 1 ? `(${k + 1} de ${total})` : (tomo ? `TOMO ${tomo[0]}` : '');
+    const [cab, yIni] = encabezado(null, x0, x1, subt, 'ÍNDICE');
+    const [filas, ncols] = capacidadIndice();
+    const sep = 14.0;
+    const w = (x1 - x0 - sep * (ncols - 1)) / ncols;
+    const c = [cab];
+    for (let col = 0; col < ncols; col++) {
+      const bloque = entradas.slice(col * filas, (col + 1) * filas);
+      if (!bloque.length) break;
+      const xc = x0 + col * (w + sep);
+      const yH = yIni + 11;
+      // en apaisado la columna es angosta: "Escondida" en vez de "Palabra escondida"
+      const xTipo = xc + 0.15 * w, xPag = xc + (ncols === 1 ? 0.70 : 0.74) * w;
+      c.push(texto(xc, yH, 'Juego', 6.5));
+      c.push(texto(xTipo, yH, 'Tipo', 6.5));
+      c.push(texto(xPag, yH, 'Página', 6.5, 'end'));
+      c.push(texto(xc + w, yH, 'Solución', 6.5, 'end'));
+      c.push(`<line x1="${f2(xc)}" y1="${f2(yH + 3)}" x2="${f2(xc + w)}" y2="${f2(yH + 3)}" stroke="${NEGRO}" stroke-width="1.0"/>`);
+      bloque.forEach(([n, tipo, pag, sol], i) => {
+        const base = yH + 3 + (i + 1) * FILA_INDICE;
+        const nombre = ncols === 1 ? NOMBRE_CORTO[tipo] : NOMBRE_CORTO[tipo].replace('Palabra escondida', 'Escondida');
+        c.push(texto(xc, base - 3.2, n, LETRA_INDICE));
+        c.push(texto(xTipo, base - 3.2, nombre, LETRA_INDICE, 'start', 'normal'));
+        c.push(texto(xPag, base - 3.2, pag, LETRA_INDICE, 'end'));
+        c.push(texto(xc + w, base - 3.2, sol, LETRA_INDICE, 'end'));
+        // renglón separador: ayuda a seguir la fila con la vista
+        c.push(`<line x1="${f2(xc)}" y1="${f2(base)}" x2="${f2(xc + w)}" y2="${f2(base)}" stroke="${NEGRO}" stroke-width="0.35"/>`);
+      });
+    }
+    return svgPagina(c.join('\n'));
+  }
+
+  /** Agrega el número de página abajo, en la esquina exterior (donde se ve al hojear). */
+  function conNumeroDePagina(svg, n) {
+    const derecha = n % 2 === 1;
+    const x = derecha ? ANCHO - MARGEN_EXTERNO : MARGEN_EXTERNO;
+    const marca = texto(x, ALTO - 6.5, n, 8.5, derecha ? 'end' : 'start');
+    const i = svg.lastIndexOf('</svg>');
+    return svg.slice(0, i) + marca + '\n' + svg.slice(i);
   }
 
   const TEXTOS_INSTRUCCIONES = {
@@ -696,6 +779,8 @@
     rosco: 'ROSCO: hay una palabra por cada letra del abecedario. "Empieza con" quiere decir ' +
       'que la palabra arranca con esa letra; "Contiene", que la tiene en algún lugar. ' +
       'Cada rosco ocupa varias hojas.',
+    indice: 'En la página siguiente está el ÍNDICE, que dice en qué página está cada juego ' +
+      'y su solución. El número de cada página está abajo, en la esquina.',
     final: 'Las soluciones están al final del cuaderno.',
   };
 
@@ -704,6 +789,7 @@
     const tipos = new Set(juegos.map(j => j.tipo));
     const parrafos = [TEXTOS_INSTRUCCIONES.general];
     for (const t of TIPOS) if (tipos.has(t)) parrafos.push(TEXTOS_INSTRUCCIONES[t]);
+    parrafos.push(TEXTOS_INSTRUCCIONES.indice);
     parrafos.push(TEXTOS_INSTRUCCIONES.final);
 
     const yIni = MARGEN_SUP + 20;
@@ -812,40 +898,89 @@
   const paginaBlanca = () => svgPagina('');
 
   // ============================================================ Cuaderno
-  /** [{nombre, svg}, ...]. Pág. 1 portada, 2 instrucciones, 3 en blanco; cada juego en una hoja doble. */
-  function armarCuaderno(juegos, titulo, subtitulo) {
-    const paginas = [{ nombre: 'portada', svg: paginaPortada(titulo, subtitulo, juegos) }];
-    paginas.push({ nombre: 'instrucciones', svg: paginaInstrucciones(juegos, false) });
-    paginas.push({ nombre: 'blanco', svg: paginaBlanca() });
+  /**
+   * [{nombre, svg}, ...]. numerados: [[número de juego, juego], ...] (en un tomo, los números siguen
+   * la numeración de todo el cuaderno). Orden de las páginas:
+   *   1 portada (derecha) · 2 cómo se juega · 3.. índice · (blanco si hace falta) ·
+   *   juegos: definiciones en página PAR (izquierda) y grilla en IMPAR (derecha) · soluciones.
+   * Todas las páginas llevan número, salvo la portada y las que quedan en blanco.
+   */
+  function armarCuaderno(numerados, titulo, subtitulo, tomo = null) {
+    const tres = n => String(n).padStart(3, '0');
     const dos = n => String(n).padStart(2, '0');
-    juegos.forEach((j, i) => {
-      const n = i + 1;
+    // 1) Ubicar cada página (sin dibujar todavía): el índice necesita saber los números.
+    const plan = [['portada', null], ['instrucciones', null]];
+    const [filas, ncols] = capacidadIndice();
+    const porPagina = filas * ncols;
+    const nIndice = Math.max(1, Math.ceil(numerados.length / porPagina));
+    for (let k = 0; k < nIndice; k++) plan.push([`indice${k + 1}`, ['indice', k]]);
+    if ((plan.length + 1) % 2 === 1) plan.push(['blanco', null]);  // el primer juego empieza en página par
+    const pagJuego = new Map(), pagSolucion = new Map();
+    for (const [n, j] of numerados) {
+      pagJuego.set(n, plan.length + 1);
+      // el rosco ocupa varias hojas dobles (una por parte); los demás juegos, una
       const partes = j.partes ? j.partes.length : 1;
       for (let p = 0; p < partes; p++) {
         const sufijo = j.tipo === 'rosco' ? `_parte${p + 1}` : '';
-        paginas.push({ nombre: `juego${dos(n)}${sufijo}_definiciones`, svg: paginaDefiniciones(j, n, false, p) });
-        paginas.push({ nombre: `juego${dos(n)}${sufijo}_grilla`, svg: paginaGrilla(j, n, true, p) });
+        plan.push([`juego${tres(n)}${sufijo}_definiciones`, ['definiciones', n, j, p]]);
+        plan.push([`juego${tres(n)}${sufijo}_grilla`, ['grilla', n, j, p]]);
       }
-    });
+    }
     // Soluciones: palabra escondida de a 2 por página; cada crucigrama y cada rosco en su propia página
-    const numerados = juegos.map((j, i) => [i + 1, j]);
     const escondidas = numerados.filter(x => x[1].tipo === 'escondida');
     const grupos = [];
     for (let k = 0; k < escondidas.length; k += 2) grupos.push(escondidas.slice(k, k + 2));
     numerados.filter(x => x[1].tipo === 'crucigrama').forEach(x => grupos.push([x]));
     numerados.filter(x => x[1].tipo === 'rosco').forEach(x => grupos.push([x]));
-    grupos.forEach((grupo, i) => {
-      const esDerecha = (paginas.length + 1) % 2 === 1;
-      const [n, j] = grupo[0];
-      const svg = j.tipo === 'rosco' ? paginaSolucionRosco(n, j, esDerecha) : paginaSoluciones(grupo, esDerecha);
-      paginas.push({ nombre: `soluciones${dos(i + 1)}`, svg });
+    grupos.forEach((grupo, k) => {
+      for (const [n] of grupo) pagSolucion.set(n, plan.length + 1);
+      plan.push([`soluciones${dos(k + 1)}`, ['soluciones', grupo]]);
     });
-    if (paginas.length % 2) paginas.push({ nombre: 'blanco_final', svg: paginaBlanca() });
-    return paginas;
+    if (plan.length % 2) plan.push(['blanco_final', null]);
+
+    // 2) Dibujar
+    const entradas = numerados.map(([n, j]) => [n, j.tipo, pagJuego.get(n), pagSolucion.get(n)]);
+    return plan.map(([nombre, que], i) => {
+      const n = i + 1;
+      const derecha = n % 2 === 1;
+      let svg;
+      if (nombre === 'portada') svg = paginaPortada(titulo, subtitulo, numerados, tomo);
+      else if (nombre === 'instrucciones') svg = paginaInstrucciones(numerados.map(x => x[1]), derecha);
+      else if (que === null) svg = paginaBlanca();
+      else if (que[0] === 'indice') {
+        const k = que[1];
+        svg = paginaIndice(entradas.slice(k * porPagina, (k + 1) * porPagina), derecha, k, nIndice, tomo);
+      } else if (que[0] === 'definiciones') svg = paginaDefiniciones(que[2], que[1], derecha, que[3]);
+      else if (que[0] === 'grilla') svg = paginaGrilla(que[2], que[1], derecha, que[3]);
+      else {
+        const grupo = que[1];
+        svg = grupo[0][1].tipo === 'rosco' ? paginaSolucionRosco(grupo[0][0], grupo[0][1], derecha)
+          : paginaSoluciones(grupo, derecha);
+      }
+      if (que !== null || nombre === 'instrucciones') svg = conNumeroDePagina(svg, n);
+      return { nombre, svg };
+    });
+  }
+
+  /** Reparte los juegos en `cantidad` tomos parejos; la numeración de los juegos sigue de un tomo al otro. */
+  function repartirEnTomos(juegos, cantidad) {
+    const numerados = juegos.map((j, i) => [i + 1, j]);
+    const nTomos = Math.max(1, Math.min(cantidad || 1, juegos.length));
+    const base = Math.floor(numerados.length / nTomos), extra = numerados.length % nTomos;
+    const tomos = [];
+    let i = 0;
+    for (let t = 0; t < nTomos; t++) {
+      const cant = base + (t < extra ? 1 : 0);
+      tomos.push(numerados.slice(i, i + cant));
+      i += cant;
+    }
+    return tomos;
   }
 
   /**
-   * Todo junto, como `python generar.py`: opciones -> { juegos, paginas, semilla, ancho, alto, avisos }.
+   * Todo junto, como `python generar.py`:
+   *   opciones -> { juegos, tomos: [{numero, total, desde, hasta, paginas}], semilla, ancho, alto, avisos }
+   * Sin tomos hay un solo elemento en `tomos` (con numero = null).
    * opciones: las de OPCIONES_POR_DEFECTO. textoDiccionario: el contenido de palabras.txt.
    */
   async function generarCuaderno(textoDiccionario, opciones, alAvanzar) {
@@ -859,8 +994,16 @@
     const juegos = await generarJuegos(dicc, listaDeTipos(a.tipo, cantidad), rng, a,
       principales.length ? principales : null, alAvanzar, avisos);
     if (!juegos.length) throw new Error('No se pudo generar ningún juego.');
-    const paginas = armarCuaderno(juegos, a.titulo, a.subtitulo);
-    return { juegos, paginas, semilla, ancho: ANCHO, alto: ALTO, avisos };
+    const partes = repartirEnTomos(juegos, a.tomos);
+    const tomos = partes.map((parte, i) => {
+      const tomo = partes.length > 1 ? [i + 1, partes.length] : null;
+      return {
+        numero: tomo ? i + 1 : null, total: partes.length,
+        desde: parte[0][0], hasta: parte[parte.length - 1][0],
+        paginas: armarCuaderno(parte, a.titulo, a.subtitulo, tomo),
+      };
+    });
+    return { juegos, tomos, semilla, ancho: ANCHO, alto: ALTO, avisos };
   }
 
   /** Un solo juego para jugar en pantalla (medidas de A4 vertical, casillas de 17 mm como mínimo). */
@@ -895,7 +1038,7 @@
   globalThis.Motor = {
     TIPOS, LETRAS_ROSCO, LETRA_MIN, LETRA_MAX, OPCIONES_POR_DEFECTO, TEXTOS_INSTRUCCIONES,
     normalizar, cargarDiccionario, crearAzar, semillaAlAzar, listaDeTipos, palabrasDe,
-    generarJuegos, generarCuaderno, generarUnJuego, armarCuaderno, configurarOrientacion,
+    generarJuegos, generarCuaderno, generarUnJuego, armarCuaderno, repartirEnTomos, configurarOrientacion,
     pistaRosco, conLetras, envolver,
   };
 })();

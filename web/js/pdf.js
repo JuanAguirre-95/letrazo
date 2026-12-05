@@ -1,23 +1,59 @@
 /*
  * Arma el cuaderno en PDF dentro del navegador, sin servidor:
- * Motor dibuja cada página en SVG (como generar.py) y svg2pdf.js la pasa a una hoja A4 de jsPDF.
- * Arial se convierte en Helvetica, que es una de las letras que vienen dentro de todo PDF
- * (tiene las mismas medidas que Arial y trae la Ñ y las tildes).
+ * Motor dibuja cada página en SVG (las mismas que generar.py) y svg2pdf.js la pasa a una hoja A4
+ * de jsPDF como texto y trazos vectoriales (nada se convierte en imagen, se imprime nítido).
+ * Arial se convierte en Helvetica, una de las letras que vienen con todo lector de PDF
+ * (mismas medidas que Arial, con Ñ y tildes).
+ *
+ * Con tomos se arma un PDF por tomo, cada uno con su portada, índice y soluciones.
  */
 (function () {
   'use strict';
   const M = globalThis.Motor;
   const pausa = () => new Promise(r => setTimeout(r, 0));
 
+  /** Un PDF a partir de las páginas SVG de un tomo. Devuelve un Blob. */
+  async function pdfDePaginas(paginas, ancho, alto, titulo, avisar) {
+    const { jsPDF } = globalThis.jspdf;
+    const orientacion = ancho > alto ? 'landscape' : 'portrait';
+    const doc = new jsPDF({ unit: 'mm', format: 'a4', orientation: orientacion, compress: true });
+    doc.setProperties({ title: titulo, subject: 'Juegos de palabras en letra grande', creator: 'Juegos de palabras en letra grande' });
+    // Al imprimir: tamaño real (sin achicar) y doble faz volteando por el borde que corresponde.
+    // Los lectores que lo respetan ya traen la impresora configurada así.
+    doc.viewerPreferences({
+      PrintScaling: 'None',
+      Duplex: orientacion === 'portrait' ? 'DuplexFlipLongEdge' : 'DuplexFlipShortEdge',
+      PickTrayByPDFSize: true,
+      DisplayDocTitle: true,
+    });
+
+    const lienzo = document.getElementById('lienzo-pdf');
+    for (let i = 0; i < paginas.length; i++) {
+      avisar(i + 1, paginas.length);
+      if (i > 0) doc.addPage('a4', orientacion);
+      lienzo.innerHTML = paginas[i].svg;
+      await globalThis.svg2pdf.svg2pdf(lienzo.querySelector('svg'), doc, { x: 0, y: 0, width: ancho, height: alto });
+      lienzo.innerHTML = '';
+      if (i % 3 === 2) await pausa();   // deja respirar al navegador (y a la tablet)
+    }
+
+    // controles: tantas páginas como el cuaderno y todas A4 en la orientación pedida
+    if (doc.getNumberOfPages() !== paginas.length) throw new Error('el PDF no tiene todas las páginas');
+    for (let i = 1; i <= doc.getNumberOfPages(); i++) {
+      doc.setPage(i);
+      const t = doc.internal.pageSize;
+      if (Math.abs(t.getWidth() - ancho) > 0.5 || Math.abs(t.getHeight() - alto) > 0.5) throw new Error('una página no es A4');
+    }
+    return doc.output('blob');
+  }
+
   /**
-   * opciones: las del formulario (como los argumentos de generar.py).
+   * opciones: las del formulario (como los argumentos de generar.py, con `tomos`).
    * avisar(texto): para mostrar el progreso.
-   * Devuelve { doc, nombre, paginas, juegos, semilla, ancho, alto }.
+   * Devuelve { archivos: [{nombre, blob, paginas, tomo}], juegos, tomos, semilla, ancho, alto }.
    */
   async function armar(textoDiccionario, opciones, avisar = () => {}) {
     if (!globalThis.jspdf || !globalThis.svg2pdf) throw new Error('no se cargaron las herramientas para el PDF');
-    const { jsPDF } = globalThis.jspdf;
-
     avisar('Eligiendo las palabras…');
     await pausa();
     const r = await M.generarCuaderno(textoDiccionario, opciones, async (n, total) => {
@@ -25,33 +61,33 @@
       await pausa();
     });
 
-    const orientacion = r.ancho > r.alto ? 'landscape' : 'portrait';
-    const doc = new jsPDF({ unit: 'mm', format: 'a4', orientation: orientacion, compress: true });
-    doc.setProperties({ title: opciones.titulo || 'Cuaderno de juegos de palabras', subject: 'Juegos de palabras en letra grande', creator: 'Juegos de palabras en letra grande' });
-
-    const lienzo = document.getElementById('lienzo-pdf');
-    for (let i = 0; i < r.paginas.length; i++) {
-      avisar(`Armando el PDF: página ${i + 1} de ${r.paginas.length}…`);
-      if (i > 0) doc.addPage('a4', orientacion);
-      lienzo.innerHTML = r.paginas[i].svg;
-      const svg = lienzo.querySelector('svg');
-      await globalThis.svg2pdf.svg2pdf(svg, doc, { x: 0, y: 0, width: r.ancho, height: r.alto });
-      if (i % 4 === 3) await pausa();
+    const base = `cuaderno_${r.semilla}_${String(opciones.tipo || 'mixto').replace(/,/g, '-')}_${opciones.orientacion || 'vertical'}`;
+    const archivos = [];
+    for (const tomo of r.tomos) {
+      const deTomo = tomo.numero ? `Tomo ${tomo.numero} de ${tomo.total}: ` : '';
+      const titulo = (opciones.titulo || 'Cuaderno de juegos de palabras') + (tomo.numero ? ` (tomo ${tomo.numero} de ${tomo.total})` : '');
+      const blob = await pdfDePaginas(tomo.paginas, r.ancho, r.alto, titulo,
+        (n, total) => avisar(`${deTomo}armando el PDF, página ${n} de ${total}…`));
+      archivos.push({ nombre: base + (tomo.numero ? `_tomo${tomo.numero}` : '') + '.pdf', blob, paginas: tomo.paginas.length, tomo });
     }
-    lienzo.innerHTML = '';
-
-    // controles: tantas páginas como el cuaderno y todas A4 en la orientación pedida
-    if (doc.getNumberOfPages() !== r.paginas.length) throw new Error('el PDF no tiene todas las páginas');
-    for (let i = 1; i <= doc.getNumberOfPages(); i++) {
-      const t = doc.internal.pageSize;
-      doc.setPage(i);
-      if (Math.abs(t.getWidth() - r.ancho) > 0.5 || Math.abs(t.getHeight() - r.alto) > 0.5) throw new Error('una página no es A4');
-    }
-
-    const tipo = String(opciones.tipo || 'mixto').replace(/,/g, '-');
-    const nombre = `cuaderno_${r.semilla}_${tipo}_${opciones.orientacion || 'vertical'}.pdf`;
-    return Object.assign({ doc, nombre }, r);
+    return Object.assign({ archivos }, r);
   }
 
-  globalThis.Cuaderno = { armar };
+  /**
+   * Descarga un PDF. Anda en computadoras y en Safari de iPad/iPhone (iOS 13 o más nuevo):
+   * ahí aparece el aviso de descarga y el archivo queda en la app Archivos, desde donde se imprime.
+   */
+  function descargar(archivo) {
+    const url = URL.createObjectURL(archivo.blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = archivo.nombre;
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 120000);
+  }
+
+  globalThis.Cuaderno = { armar, descargar };
 })();

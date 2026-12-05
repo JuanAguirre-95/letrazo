@@ -4,8 +4,10 @@ Es la versión web de `generar.py`. Sirve para dos cosas:
 
 1. **Jugar en la pantalla** el crucigrama, la palabra escondida y el rosco. Se escribe en las casillas,
    se ven las definiciones, se puede revisar, pedir que muestre una letra o ver la solución.
-2. **Armar el cuaderno en PDF** como `generar.py`: se elige el tipo de juego, la cantidad, la orientación
-   (vertical o apaisada), el título y, si se quiere, un número para repetir el cuaderno.
+2. **Armar el cuaderno en PDF** como `generar.py`: se elige el tipo de juego, la cantidad (hasta 60), en cuántos
+   tomos, la orientación (vertical o apaisada), el título y, si se quiere, un número para repetir el cuaderno.
+   Las páginas son **idénticas** a las de `generar.py`: portada, "Cómo se juega", índice, juegos (definiciones en
+   página par, grilla en impar), soluciones, números de página y total par. Con tomos, se arma un PDF por tomo.
 
 Todo pasa en el navegador. No hay servidor ni base de datos y no se manda nada por internet.
 La partida en curso y el tamaño de letra se guardan en el mismo navegador.
@@ -26,8 +28,37 @@ Está pensada para personas mayores con baja visión:
   El foco tiene doble borde grueso.
 - Para lectores de pantalla: cada casilla dice qué palabra es, qué número de letra y con qué se cruza.
   Los mensajes se anuncian solos.
-- En tablet las casillas miden 66 px. En un celular, la grilla se desliza hacia los costados y la página no se corre.
 - También respeta el modo de alto contraste de Windows.
+
+## Tablets e iPad
+
+- **Vertical** (768 × 1024): la definición elegida va arriba, la grilla abajo y la lista de definiciones debajo.
+  Las casillas miden de 60 a 74 px.
+- **Horizontal** (1024 × 768 o más): como el cuaderno abierto. Las definiciones quedan fijas a la izquierda, con su
+  propio desplazamiento, y la grilla a la derecha. Las casillas miden de 51 a 57 px.
+- La casilla se calcula con el ancho y el alto de la pantalla. Nunca hay que correr la página de costado,
+  y por el alto la casilla nunca baja de 56 px. Los botones miden 57 px o más.
+- Al tocar una casilla aparece el teclado de la tablet. Cada letra salta sola a la casilla siguiente, incluida la Ñ
+  (las tildes se sacan solas). También anda con el autocompletar del teclado y con texto pegado.
+- Toda la letra mide 16 px o más, así el iPad no hace zoom solo al tocar una casilla.
+- En una pantalla táctil, los botones no quedan "marcados" después de tocarlos.
+
+**Probado:** en el navegador del escritorio, con la pantalla simulada en 768 × 1024 y 1024 × 768.
+**Falta probar en un iPad real con Safari:** el teclado en pantalla, la descarga y la velocidad con un cuaderno grande.
+
+## PDF listos para imprimir
+
+- A4 exacto, vertical u horizontal, con el margen más ancho del lado del lomo (cambia de lado según la página).
+- Texto y trazos vectoriales, sin imágenes: se imprime nítido a cualquier resolución.
+- El PDF ya trae la configuración de impresión: **tamaño real** (sin achicar) y **doble faz**, volteando por el borde
+  largo (vertical) o corto (apaisado). Los programas que respetan esa configuración ya ponen la impresora así.
+  Igual, la página lo explica al lado del botón.
+- La letra es Helvetica, que traen todos los lectores de PDF. No va incrustada en el archivo: casi todas las imprentas
+  la aceptan así, pero si alguna pide "fuentes incrustadas", hay que usar el PDF de `generar.py`, que incrusta Arial.
+- **En tablet:** un PDF se descarga con un botón (en iPad queda en la app Archivos y se imprime desde Compartir).
+  Con tomos aparece un botón por tomo, porque las tablets no dejan bajar varios archivos de una vez.
+  Un cuaderno de 60 juegos en 3 tomos (260 páginas) tardó unos 6 segundos en la computadora. En una tablet
+  puede tardar más; mientras tanto, la página muestra el avance página por página. El máximo es de 60 juegos por vez.
 
 ## Cómo correrla en la computadora
 
@@ -68,6 +99,15 @@ Arma varios cuadernos, en vertical y apaisado, y revisa estas reglas:
 
 `build.js` corre estas pruebas antes de armar `dist`. Si fallan, el deploy se corta y la página publicada queda como estaba.
 
+Para comprobar que la web arma **exactamente las mismas páginas que `generar.py`** (necesita Python):
+
+```powershell
+node web/tools/comparar-con-python.js
+```
+
+Corre el script en vertical y en apaisado, con y sin tomos, le pasa al motor de la web los mismos juegos y
+compara los SVG página por página. Hay que correrlo después de cualquier cambio de diseño en uno de los dos lados.
+
 ## Las palabras
 
 La única lista de palabras es **`palabras.txt`**, en la carpeta de arriba, y la usan el script y la web.
@@ -88,6 +128,7 @@ web/
   tools/build.js    arma web/dist para publicar
   tools/servir.js   servidor local
   tools/probar.js   pruebas del motor
+  tools/comparar-con-python.js   compara las páginas con las de generar.py
 ```
 
 Es el mismo esquema que Loud Atlas: HTML y JavaScript sin framework, un `build.js` con Node que arma `dist/`
