@@ -181,17 +181,9 @@ gh repo create letrazo --public --source . --push
    **Settings → Variables and Secrets**.
 4. **Save and Deploy**. Poné `letrazo` como nombre del proyecto y queda publicada en `https://letrazo.pages.dev`. Si ese nombre ya está tomado, Cloudflare le agrega unas letras al final.
 
-**Si lo creaste como Worker en vez de Pages** (en la configuración aparece *Deploy command:
-`npx wrangler deploy`*), también anda: el repo trae `wrangler.jsonc`, que sube `web/dist`. En
-**Settings → Build** dejá:
-
-| Campo | Valor |
-|---|---|
-| Build command | `node web/tools/build.js` |
-| Deploy command | `npx wrangler deploy` |
-| Root directory | *(vacío, o `/`)*: **no** `web/dist`, que todavía no existe cuando Cloudflare baja el repo |
-
-Queda publicada en `https://letrazo.<tu-subdominio>.workers.dev`.
+El repo trae `wrangler.jsonc` con `pages_build_output_dir: ./web/dist`, así que Pages publica esa
+carpeta aunque en el panel diga otra cosa. Ojo: tiene que ser un proyecto de **Pages**. Si en la
+configuración aparece *Deploy command: `npx wrangler deploy`*, es un Worker y no va a andar con este archivo.
 
 ### 3. Desde ahí, es automático
 

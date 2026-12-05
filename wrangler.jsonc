@@ -1,10 +1,8 @@
-// Publicación en Cloudflare Workers (archivos estáticos, sin código de servidor).
-// Cloudflare corre `node web/tools/build.js` y después `npx wrangler deploy`, que sube web/dist.
-// web/dist/_headers (lo escribe build.js) pone la política de seguridad y el caché.
+// Configuración de Cloudflare Pages (archivos estáticos, sin funciones).
+// En el panel: Build command `node web/tools/build.js`, Root directory vacío.
+// La carpeta que se publica la dice pages_build_output_dir (web/dist, la arma build.js con su _headers).
 {
   "name": "letrazo",
-  "compatibility_date": "2026-12-01",
-  "assets": {
-    "directory": "./web/dist"
-  }
+  "pages_build_output_dir": "./web/dist",
+  "compatibility_date": "2025-09-01"
 }
