@@ -145,7 +145,7 @@
     t.className = 'tablero ' + partida.tipo;
     t.style.setProperty('--cols', partida.cols);
     t.style.setProperty('--filas', partida.filas);
-    t.setAttribute('aria-label', `Grilla del ${NOMBRES[partida.tipo].toLowerCase()}`);
+    t.setAttribute('aria-label', `Grilla: ${NOMBRES[partida.tipo].toLowerCase()}`);
 
     for (const d of partida.decorado) {
       const el = document.createElement('div');

@@ -1,4 +1,4 @@
-# Juegos de palabras en letra grande: página web
+# Letrazo: la página web
 
 Es la versión web de `generar.py`. Sirve para dos cosas:
 
@@ -146,10 +146,10 @@ Cada uno tiene su propio azar, pero en cada uno la misma semilla siempre repite 
 
 ### 1. Subir el proyecto a GitHub (una sola vez)
 
-En GitHub, creá un repositorio vacío, por ejemplo `juegos-visuales`, sin README ni licencia. Después, desde esta carpeta:
+En GitHub, creá un repositorio vacío, llamado `letrazo`, sin README ni licencia. Después, desde esta carpeta:
 
 ```powershell
-git remote add origin https://github.com/<tu-usuario>/juegos-visuales.git
+git remote add origin https://github.com/<tu-usuario>/letrazo.git
 ```
 
 ```powershell
@@ -159,14 +159,14 @@ git push -u origin main
 O con la CLI de GitHub, todo junto:
 
 ```powershell
-gh repo create juegos-visuales --public --source . --push
+gh repo create letrazo --public --source . --push
 ```
 
 ### 2. Conectar Cloudflare Pages (una sola vez)
 
 1. Entrá a <https://dash.cloudflare.com> → **Workers & Pages** → **Create** → pestaña **Pages** →
    **Connect to Git**.
-2. Autorizá a Cloudflare a leer GitHub, si todavía no lo hiciste para Loud Atlas, y elegí el repositorio `juegos-visuales`.
+2. Autorizá a Cloudflare a leer GitHub, si todavía no lo hiciste para Loud Atlas, y elegí el repositorio `letrazo`.
 3. Configuración del build:
 
    | Campo | Valor |
@@ -179,7 +179,7 @@ gh repo create juegos-visuales --public --source . --push
 
    Si el build se queja de la versión de Node, agregá la variable de entorno `NODE_VERSION` = `20` en
    **Settings → Variables and Secrets**.
-4. **Save and Deploy**. Queda publicada en `https://<nombre-del-proyecto>.pages.dev`.
+4. **Save and Deploy**. Poné `letrazo` como nombre del proyecto y queda publicada en `https://letrazo.pages.dev`. Si ese nombre ya está tomado, Cloudflare le agrega unas letras al final.
 
 ### 3. Desde ahí, es automático
 

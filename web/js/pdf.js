@@ -17,7 +17,7 @@
     const { jsPDF } = globalThis.jspdf;
     const orientacion = ancho > alto ? 'landscape' : 'portrait';
     const doc = new jsPDF({ unit: 'mm', format: 'a4', orientation: orientacion, compress: true });
-    doc.setProperties({ title: titulo, subject: 'Juegos de palabras en letra grande', creator: 'Juegos de palabras en letra grande' });
+    doc.setProperties({ title: titulo, subject: 'Juegos de palabras en letra grande', creator: 'Letrazo' });
     // Al imprimir: tamaño real (sin achicar) y doble faz volteando por el borde que corresponde.
     // Los lectores que lo respetan ya traen la impresora configurada así.
     doc.viewerPreferences({

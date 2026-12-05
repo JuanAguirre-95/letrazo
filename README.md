@@ -1,4 +1,4 @@
-# Juegos de palabras en letra grande
+# Letrazo: juegos de palabras en letra grande
 
 > **También hay una versión web** en [`web/`](web/README.md): sirve para jugar en la pantalla y para armar el PDF en el
 > navegador, y se publica en Cloudflare Pages. Usa este mismo `palabras.txt`.
