@@ -181,6 +181,18 @@ gh repo create letrazo --public --source . --push
    **Settings → Variables and Secrets**.
 4. **Save and Deploy**. Poné `letrazo` como nombre del proyecto y queda publicada en `https://letrazo.pages.dev`. Si ese nombre ya está tomado, Cloudflare le agrega unas letras al final.
 
+**Si lo creaste como Worker en vez de Pages** (en la configuración aparece *Deploy command:
+`npx wrangler deploy`*), también anda: el repo trae `wrangler.jsonc`, que sube `web/dist`. En
+**Settings → Build** dejá:
+
+| Campo | Valor |
+|---|---|
+| Build command | `node web/tools/build.js` |
+| Deploy command | `npx wrangler deploy` |
+| Root directory | *(vacío, o `/`)*: **no** `web/dist`, que todavía no existe cuando Cloudflare baja el repo |
+
+Queda publicada en `https://letrazo.<tu-subdominio>.workers.dev`.
+
 ### 3. Desde ahí, es automático
 
 - Cada `git push` a `main` vuelve a publicar la página, con las pruebas incluidas.

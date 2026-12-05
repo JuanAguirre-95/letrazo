@@ -1,0 +1,10 @@
+// Publicación en Cloudflare Workers (archivos estáticos, sin código de servidor).
+// Cloudflare corre `node web/tools/build.js` y después `npx wrangler deploy`, que sube web/dist.
+// web/dist/_headers (lo escribe build.js) pone la política de seguridad y el caché.
+{
+  "name": "letrazo",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./web/dist"
+  }
+}
