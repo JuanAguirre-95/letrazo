@@ -639,7 +639,9 @@ def pagina_portada(titulo, subtitulo, numerados, tomo=None):
     cx = ANCHO / 2
     c = [f'<rect x="12" y="12" width="{ANCHO - 24}" height="{ALTO - 24}" fill="none" '
          f'stroke="{NEGRO}" stroke-width="3"/>']
-    y = ALTO * 0.32
+    # en apaisado la hoja es baja: el título arranca más arriba para que "TOMO X DE Y"
+    # no quede pegado a los renglones de abajo
+    y = ALTO * (0.22 if apaisado() else 0.32)
     for l in textwrap.wrap(titulo, 14) or [""]:
         c.append(texto(cx, y, l, 20, anchor="middle"))
         y += 24
@@ -690,11 +692,14 @@ def pagina_indice(entradas, es_derecha, k, total, tomo=None):
         xc = x0 + col * (w + sep)
         y_h = y_ini + 11
         # en apaisado la columna es angosta: "Escondida" en vez de "Palabra escondida"
-        x_tipo, x_pag = xc + 0.15 * w, xc + (0.70 if ncols == 1 else 0.74) * w
-        c.append(texto(xc, y_h, "Juego", 6.5))
-        c.append(texto(x_tipo, y_h, "Tipo", 6.5))
-        c.append(texto(x_pag, y_h, "Página", 6.5, anchor="end"))
-        c.append(texto(xc + w, y_h, "Solución", 6.5, anchor="end"))
+        # "Tipo" a 24 mm como mínimo: si no, en apaisado se pega a "Juego" y se lee "JuegoTipo"
+        x_tipo, x_pag = xc + max(0.15 * w, 24.0), xc + (0.70 if ncols == 1 else 0.74) * w
+        # en la columna angosta los encabezados van un poco más chicos para que no se toquen
+        tam_cab = 6.5 if ncols == 1 else 6.0
+        c.append(texto(xc, y_h, "Juego", tam_cab))
+        c.append(texto(x_tipo, y_h, "Tipo", tam_cab))
+        c.append(texto(x_pag, y_h, "Página", tam_cab, anchor="end"))
+        c.append(texto(xc + w, y_h, "Solución", tam_cab, anchor="end"))
         c.append(f'<line x1="{xc:.2f}" y1="{y_h + 3:.2f}" x2="{xc + w:.2f}" y2="{y_h + 3:.2f}" '
                  f'stroke="{NEGRO}" stroke-width="1.0"/>')
         for i, (n, tipo, pag, sol) in enumerate(bloque):
